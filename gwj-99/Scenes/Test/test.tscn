@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vcqx7p1sohej"]
 
 [ext_resource type="PackedScene" uid="uid://7ry44mcw3k4h" path="res://Scenes/Player/player.tscn" id="1_oy6ep"]
+[ext_resource type="PackedScene" uid="uid://ck7i4um4qnpv5" path="res://Scenes/Enemy/enemy.tscn" id="2_kr3tn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oy6ep"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,9 +15,19 @@ background_mode = 2
 sky = SubResource("Sky_kr3tn")
 glow_enabled = true
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_mtopm"]
+vertices = PackedVector3Array(-14.638776, 0.5, -1.5503273, -13.638776, 0.5, -1.5503273, -13.388776, 0.5, -2.8003273, -14.638776, 0.5, -14.300327, -3.6387758, 0.5, -2.8003273, -3.6387758, 0.5, -14.300327, -1.6387758, 0.5, -2.8003273, -1.3887758, 0.5, -0.8003273, -1.1387758, 0.5, -0.8003273, 0.8612242, 0.5, -1.0503273, 14.361224, 0.5, -0.0503273, 14.361224, 0.5, -14.300327, 1.1112242, 0.5, -0.0503273, -13.388776, 0.5, -0.5503273, -14.638776, 0.5, 14.699673, -1.1387758, 0.5, 0.9496727, 0.111224174, 0.5, 1.1996727, 0.111224174, 0.5, 14.699673, 1.1112242, 0.5, 0.9496727, 14.361224, 0.5, 14.699673)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(4, 2, 5), PackedInt32Array(5, 2, 3), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 9), PackedInt32Array(6, 5, 9), PackedInt32Array(9, 5, 10), PackedInt32Array(10, 5, 11), PackedInt32Array(6, 4, 5), PackedInt32Array(9, 10, 12), PackedInt32Array(1, 13, 0), PackedInt32Array(0, 13, 14), PackedInt32Array(8, 15, 7), PackedInt32Array(7, 15, 13), PackedInt32Array(15, 16, 13), PackedInt32Array(13, 16, 17), PackedInt32Array(13, 17, 14), PackedInt32Array(18, 12, 10), PackedInt32Array(16, 18, 17), PackedInt32Array(17, 18, 19), PackedInt32Array(19, 18, 10)]
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(30, 30)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_g4v7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mtopm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mtopm"]
+size = Vector3(11, 2.4399414, 1)
 
 [node name="test" type="Node3D" unique_id=1677872397]
 
@@ -27,13 +38,29 @@ environment = SubResource("Environment_v7cj3")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1972317643]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1135896258]
+navigation_mesh = SubResource("NavigationMesh_mtopm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1780373674]
+[node name="Floor" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1972317643]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Floor" unique_id=1780373674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13877559, 0.15289092, 0.1996727)
 mesh = SubResource("PlaneMesh_g4v7s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1387545425]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Floor" unique_id=1387545425]
 shape = SubResource("WorldBoundaryShape3D_g4v7s")
+
+[node name="Obstacle" type="StaticBody3D" parent="NavigationRegion3D" unique_id=25269124]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Obstacle" unique_id=17176951]
+shape = SubResource("BoxShape3D_mtopm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Obstacle" unique_id=1534060497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6006684, 1.3206813, -1.6121454)
+mesh = SubResource("BoxMesh_mtopm")
 
 [node name="Player" parent="." unique_id=1231109248 instance=ExtResource("1_oy6ep")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2992226, 0)
+
+[node name="Enemy" parent="." unique_id=74986147 instance=ExtResource("2_kr3tn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.277442, 2.4070234, -7.6603827)
