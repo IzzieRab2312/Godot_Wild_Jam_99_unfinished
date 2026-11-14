@@ -1,0 +1,293 @@
+[gd_scene format=3 uid="uid://103kwistnpdn"]
+
+[ext_resource type="Script" uid="uid://dms7qua8udpe2" path="res://Scenes/mainmenu/ui.gd" id="1_7s2k3"]
+[ext_resource type="PackedScene" uid="uid://c8fs54jgi338v" path="res://Scenes/Main/main.tscn" id="2_evx1p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font_size = 84
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_g4v7s"]
+color = Color(1, 1, 1, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_7s2k3"]
+color = Color(0.3527627, 0.55275166, 1, 1)
+thickness = 6
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_yf5fn"]
+color = Color(0.3529412, 0.5529412, 1, 1)
+thickness = 6
+
+[node name="MainMenu" type="Node3D" unique_id=957239565]
+
+[node name="UI" type="Control" parent="." unique_id=916670899]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7s2k3")
+main_scene = ExtResource("2_evx1p")
+
+[node name="MainButtons" type="Control" parent="UI" unique_id=1197080998]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameNamelabel" type="Label" parent="UI/MainButtons" unique_id=399334097]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 302.0
+offset_top = 91.0
+offset_right = 810.0
+offset_bottom = 206.0
+grow_horizontal = 2
+text = "GAME NAME"
+label_settings = SubResource("LabelSettings_g4v7s")
+
+[node name="Buttons" type="VBoxContainer" parent="UI/MainButtons" unique_id=1094810529]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 503.5
+offset_top = 268.0
+offset_right = 609.5
+offset_bottom = 472.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="playButton" type="Button" parent="UI/MainButtons/Buttons" unique_id=947512895]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "play"
+
+[node name="ControlsButton" type="Button" parent="UI/MainButtons/Buttons" unique_id=220017523]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Controls
+"
+
+[node name="SettingsButton" type="Button" parent="UI/MainButtons/Buttons" unique_id=1935048217]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="UI/MainButtons/Buttons" unique_id=999990817]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+
+[node name="Controls" type="Panel" parent="UI" unique_id=1710736592]
+visible = false
+custom_minimum_size = Vector2(215.465, 257.16)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -129.0
+offset_right = 107.464966
+offset_bottom = 128.16
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Controls" unique_id=519731141]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -98.0
+offset_right = 69.00001
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="MoveForward" type="Label" parent="UI/Controls/VBoxContainer" unique_id=2106858282]
+layout_mode = 2
+text = "Walk forward: W"
+horizontal_alignment = 1
+
+[node name="Moveleft" type="Label" parent="UI/Controls/VBoxContainer" unique_id=1950938727]
+layout_mode = 2
+text = "Walk left: A"
+horizontal_alignment = 1
+
+[node name="Moveright" type="Label" parent="UI/Controls/VBoxContainer" unique_id=1325550400]
+layout_mode = 2
+text = "Walk right: D"
+horizontal_alignment = 1
+
+[node name="Movebackward" type="Label" parent="UI/Controls/VBoxContainer" unique_id=1001853843]
+layout_mode = 2
+text = "Walk Backward: S"
+horizontal_alignment = 1
+
+[node name="Jump" type="Label" parent="UI/Controls/VBoxContainer" unique_id=1419831259]
+layout_mode = 2
+text = "Jump: Space"
+horizontal_alignment = 1
+
+[node name="ConrtrolsBackButton" type="Button" parent="UI/Controls" unique_id=128214043]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -59.0
+offset_right = 85.0
+offset_bottom = -17.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[node name="Options" type="Panel" parent="UI" unique_id=224182843]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.25
+offset_top = -171.75
+offset_right = 163.25
+offset_bottom = 171.75
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/Options" unique_id=1818673127]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="UI/Options" unique_id=849768789]
+layout_mode = 0
+offset_left = 13.25
+offset_top = 287.75
+offset_right = 119.25
+offset_bottom = 329.75
+theme_override_font_sizes/font_size = 24
+text = "Back"
+
+[node name="MasterSlider" type="HSlider" parent="UI/Options" unique_id=1434155254]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -81.0
+offset_right = 142.435
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_g4v7s")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_7s2k3")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_yf5fn")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MasterLabel" type="Label" parent="UI/Options" unique_id=486692061]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 0.25
+offset_top = 58.75
+offset_right = 0.25
+offset_bottom = 81.75
+grow_horizontal = 2
+text = "Master volume"
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="UI/Options" unique_id=2048565400]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -38.0
+offset_right = 142.435
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_g4v7s")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_7s2k3")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_yf5fn")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicLabel" type="Label" parent="UI/Options" unique_id=419272309]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 0.25
+offset_top = 107.75
+offset_right = 0.25
+offset_bottom = 130.75
+grow_horizontal = 2
+text = "Music volume"
+horizontal_alignment = 1
+
+[node name="SoundSlider" type="HSlider" parent="UI/Options" unique_id=123201883]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_right = 142.435
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_g4v7s")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_7s2k3")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_yf5fn")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SoundLabel" type="Label" parent="UI/Options" unique_id=2020451202]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 0.25
+offset_top = 149.75
+offset_right = 0.25
+offset_bottom = 172.75
+grow_horizontal = 2
+text = "Sounds volume"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="UI/MainButtons/Buttons/playButton" to="UI" method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/MainButtons/Buttons/ControlsButton" to="UI" method="_on_controls_button_pressed"]
+[connection signal="pressed" from="UI/MainButtons/Buttons/SettingsButton" to="UI" method="_on_settings_button_pressed"]
+[connection signal="pressed" from="UI/MainButtons/Buttons/QuitButton" to="UI" method="_on_quit_button_pressed"]
+[connection signal="pressed" from="UI/Controls/ConrtrolsBackButton" to="UI" method="_on_conrtrols_back_button_pressed"]
+[connection signal="pressed" from="UI/Options/Back" to="UI" method="_on_settings_back_pressed"]
+[connection signal="value_changed" from="UI/Options/MasterSlider" to="UI" method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="UI/Options/MusicSlider" to="UI" method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="UI/Options/SoundSlider" to="UI" method="_on_sound_slider_value_changed"]
