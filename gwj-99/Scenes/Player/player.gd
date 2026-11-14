@@ -3,13 +3,18 @@ extends CharacterBody3D
 
 @export var speed: float = 10.0
 @export var jump_strength: float = 5.0
+@onready var head: Node3D = $Head
 
 var dir: Vector3
+var mouse_sensitivity: float = .005
+
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
 	dir.z = Input.get_axis("move_forward", "move_backward")
 	dir.x = Input.get_axis("move_left", "move_right")
-	
+	dir = (transform.basis * Vector3(dir.x, 0, dir.z)).normalized()
 	if !is_on_floor():
 		velocity += get_gravity() * delta * 2
 	
@@ -23,3 +28,16 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Test"):
 		SignalHub.emit_DCRF(GlobalVars.current_room)
 		print("current room is ", GlobalVars.current_room)
+
+func _input(event) -> void:
+	if event is InputEventMouseMotion:
+		look_around(event.relative)
+
+func look_around(relative:Vector2) -> void:
+	rotate_y(-relative.x * mouse_sensitivity)
+	head.rotate_x(-relative.y * mouse_sensitivity)
+	head.rotation.x = clampf(head.rotation.x, -PI/2, PI/2)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
