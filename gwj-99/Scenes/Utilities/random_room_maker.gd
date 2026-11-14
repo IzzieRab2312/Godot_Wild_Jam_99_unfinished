@@ -1,0 +1,30 @@
+extends Node3D
+
+@export var furnature: Array[PackedScene]
+@export var room_types: Array[PackedScene]
+@export var Rooms_Node: Node3D
+@export var room_spawn_distance = 15
+@export var number_of_items_to_spawn: int = 5
+
+var current_room: int = 0
+
+func spawn_room() -> void:
+	room_types.shuffle()
+	print(room_types.get(0))
+	var next_room = room_types.get(randi_range(0, room_types.size() - 1)).instantiate()
+	next_room.global_position.y = -room_spawn_distance * current_room
+	next_room.room_number = current_room + 1
+	Rooms_Node.add_child(next_room)
+	for i in number_of_items_to_spawn:
+		var n_item = furnature.get(randi_range(0, furnature.size() -1)).instantiate()
+		n_item.global_position.z = randf_range(-15.0, 15.0)
+		n_item.global_position.x = randf_range(-15.0, 15.0)
+		n_item.global_position.y = -room_spawn_distance * current_room
+		if n_item.area_shape.area:
+			queue_free()
+	current_room += 1
+
+
+func _ready() -> void:
+	spawn_room()
+	SignalHub.make_room.connect(spawn_room)

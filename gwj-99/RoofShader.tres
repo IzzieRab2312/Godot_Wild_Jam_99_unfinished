@@ -1,0 +1,32 @@
+[gd_resource type="VisualShader" format=3 uid="uid://cssbtq0spuc5i"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e8xag"]
+frequency = 0.0152
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_li1gc"]
+noise = SubResource("FastNoiseLite_e8xag")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_li1gc"]
+expanded_output_ports = [0]
+texture = SubResource("NoiseTexture2D_li1gc")
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_e8xag"]
+parameter_name = "Strength"
+hint = 1
+
+[sub_resource type="VisualShaderNodeStep" id="VisualShaderNodeStep_7n4ca"]
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_p4xni"]
+parameter_name = "ColorParameter"
+
+[resource]
+resource_local_to_scene = true
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_li1gc")
+nodes/fragment/2/position = Vector2(-200, 60)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_e8xag")
+nodes/fragment/4/position = Vector2(-280, 440)
+nodes/fragment/5/node = SubResource("VisualShaderNodeStep_7n4ca")
+nodes/fragment/5/position = Vector2(160, 280)
+nodes/fragment/6/node = SubResource("VisualShaderNodeColorParameter_p4xni")
+nodes/fragment/6/position = Vector2(60, -100)
+nodes/fragment/connections = PackedInt32Array(6, 0, 0, 0, 4, 0, 5, 0, 2, 1, 5, 1, 5, 0, 0, 1)

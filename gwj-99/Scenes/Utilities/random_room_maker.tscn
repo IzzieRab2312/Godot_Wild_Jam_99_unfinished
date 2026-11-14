@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dr73vlb7g36ed"]
+
+[ext_resource type="Script" uid="uid://dpqdu7mjec2gx" path="res://Scenes/Utilities/random_room_maker.gd" id="1_sq7nh"]
+[ext_resource type="PackedScene" uid="uid://bwgoe3ga14okw" path="res://Scenes/Furnature/BookShelf.tscn" id="2_skf73"]
+[ext_resource type="PackedScene" uid="uid://ctg8k3jhb8tak" path="res://Scenes/Rooms/room_base.tscn" id="3_awv3t"]
+
+[node name="RandomRoomMaker" type="Node3D" unique_id=866694273]
+script = ExtResource("1_sq7nh")
+furnature = Array[PackedScene]([ExtResource("2_skf73")])
+room_types = Array[PackedScene]([ExtResource("3_awv3t")])

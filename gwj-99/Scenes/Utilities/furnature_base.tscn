@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://qykj1gm26jp5"]
+
+[ext_resource type="Script" uid="uid://e6i4owyx2ffo" path="res://Scenes/Utilities/furnature_base.gd" id="1_qd8fk"]
+
+[node name="FurnatureBase" type="Node3D" unique_id=261575318]
+script = ExtResource("1_qd8fk")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=451077972]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=645099119]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2057140287]
+
+[node name="OtherItemsDetectionArea" type="Area3D" parent="." unique_id=904380358]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OtherItemsDetectionArea" unique_id=1320395802]
