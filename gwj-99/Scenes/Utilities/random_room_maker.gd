@@ -19,7 +19,6 @@ func spawn_room() -> void:
 	for i in number_of_items_to_spawn:
 		make_item(next_room, current_room)
 	current_room += 1
-	number_of_items_to_spawn = 5
 
 func make_item(next_room, current_floor) -> void:
 	print("making item!")
@@ -30,8 +29,9 @@ func make_item(next_room, current_floor) -> void:
 	n_item.global_position.x = randf_range(-13.0, 13.0)
 	n_item.global_rotation.y = randf_range(0.0, 180.0)
 	n_item.global_position.y = -room_spawn_distance * current_floor
+	n_item.room_number = current_floor + 1
 	items.append(n_item)
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.05).timeout
 	print(n_item.Colliding_bodies.size())
 	if n_item.Colliding_bodies.size() >= 1:
 		n_item.queue_free()

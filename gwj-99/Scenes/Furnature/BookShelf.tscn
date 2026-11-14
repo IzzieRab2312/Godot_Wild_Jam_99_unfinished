@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bwgoe3ga14okw"]
 
 [ext_resource type="PackedScene" uid="uid://qykj1gm26jp5" path="res://Scenes/Utilities/furnature_base.tscn" id="1_65svr"]
+[ext_resource type="PackedScene" uid="uid://8mmlv5i3n3cy" path="res://Scenes/Furnature/book_shelfphysics.tscn" id="2_5ai1i"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(3, 5, 0.5)
@@ -12,6 +13,7 @@ size = Vector3(3, 5, 0.5)
 size = Vector3(4, 5, 2)
 
 [node name="FurnatureBase" unique_id=261575318 instance=ExtResource("1_65svr")]
+item_to_replace_me = ExtResource("2_5ai1i")
 
 [node name="CollisionShape3D" parent="StaticBody3D" parent_id_path=PackedInt32Array(451077972) index="0" unique_id=645099119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
