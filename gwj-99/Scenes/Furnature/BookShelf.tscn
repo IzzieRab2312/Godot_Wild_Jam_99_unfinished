@@ -19,10 +19,14 @@ shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="MeshInstance3D" parent="." index="1" unique_id=2057140287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_gsmt8")
 
 [node name="TestLabel" type="Label3D" parent="." index="2" unique_id=1402167179]
 
-[node name="CollisionShape3D" parent="OtherItemsDetectionArea" parent_id_path=PackedInt32Array(904380358) index="0" unique_id=1320395802]
+[node name="OtherItemsDetectionArea" parent="." index="3" unique_id=904380358]
+collision_mask = 12
+
+[node name="CollisionShape3D" parent="OtherItemsDetectionArea" index="0" unique_id=1320395802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_gsmt8")

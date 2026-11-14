@@ -7,7 +7,7 @@ script = ExtResource("1_qd8fk")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=451077972]
 collision_layer = 8
-collision_mask = 8
+collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=645099119]
 
@@ -18,3 +18,5 @@ collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="OtherItemsDetectionArea" unique_id=1320395802]
+
+[connection signal="area_entered" from="OtherItemsDetectionArea" to="." method="_on_other_items_detection_area_area_entered"]
