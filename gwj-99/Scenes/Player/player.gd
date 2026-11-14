@@ -20,3 +20,6 @@ func _physics_process(delta: float) -> void:
 	velocity.z = dir.z * speed
 	
 	move_and_slide()
+	if Input.is_action_just_pressed("Test"):
+		SignalHub.emit_DCRF(GlobalVars.current_room)
+		print("current room is ", GlobalVars.current_room)

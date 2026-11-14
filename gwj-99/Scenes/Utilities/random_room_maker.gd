@@ -1,0 +1,42 @@
+extends Node3D
+
+@export var furnature: Array[PackedScene]
+@export var room_types: Array[PackedScene]
+@export var Rooms_Node: Node3D
+@export var room_spawn_distance = 15
+@export var number_of_items_to_spawn: int = 5
+
+var items: Array[Node3D]
+var current_room: int = 0
+
+func spawn_room() -> void:
+	room_types.shuffle()
+	print(room_types.get(0))
+	var next_room = room_types.get(randi_range(0, room_types.size() - 1)).instantiate()
+	next_room.global_position.y = -room_spawn_distance * current_room
+	next_room.room_number = current_room + 1
+	Rooms_Node.add_child(next_room)
+	for i in number_of_items_to_spawn:
+		make_item(next_room, current_room)
+	current_room += 1
+	number_of_items_to_spawn = 5
+
+func make_item(next_room, current_floor) -> void:
+	print("making item!")
+	furnature.shuffle()
+	var n_item = furnature.get(randi_range(0, furnature.size() -1)).instantiate()
+	next_room.add_child(n_item)
+	n_item.global_position.z = randf_range(-13.0, 13.0)
+	n_item.global_position.x = randf_range(-13.0, 13.0)
+	n_item.global_rotation.y = randf_range(0.0, 180.0)
+	n_item.global_position.y = -room_spawn_distance * current_floor
+	items.append(n_item)
+	await get_tree().create_timer(0.1).timeout
+	print(n_item.Colliding_bodies.size())
+	if n_item.Colliding_bodies.size() >= 1:
+		n_item.queue_free()
+		make_item(next_room, current_floor)
+
+func _ready() -> void:
+	spawn_room()
+	SignalHub.make_room.connect(spawn_room)
