@@ -1,10 +1,57 @@
 [gd_scene format=3 uid="uid://7ry44mcw3k4h"]
 
 [ext_resource type="Script" uid="uid://c818jom0mu4ei" path="res://Scenes/Player/player.gd" id="1_uvnfx"]
+[ext_resource type="Texture2D" uid="uid://giqddwcskk5g" path="res://assets/prticles/dot_small.png" id="2_xpcdj"]
+[ext_resource type="PackedScene" uid="uid://it6k000xp0fu" path="res://Scenes/Player/player_ui.tscn" id="3_mtuoh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(0.1, 0.2560547, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_xpcdj"]
+offsets = PackedFloat32Array(0.07377049, 1)
+colors = PackedColorArray(1, 0.21568628, 0.2901961, 1, 1, 0.37428686, 0.23332667, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xpcdj"]
+gradient = SubResource("Gradient_xpcdj")
+
+[sub_resource type="Curve" id="Curve_htcer"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.81081086, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.434993, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_57qmd"]
+curve = SubResource("Curve_htcer")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yf5fn"]
+lifetime_randomness = 0.23
+direction = Vector3(0, 0, -1)
+spread = 25.941
+initial_velocity_min = 1.0
+initial_velocity_max = 1.5
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.049999997
+scale_curve = SubResource("CurveTexture_57qmd")
+color = Color(7.464185, 3.0760725, 2.9363234, 1)
+color_ramp = SubResource("GradientTexture1D_xpcdj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dd0ac"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_xpcdj")
+uv1_scale = Vector3(1.04, 1.04, 1.04)
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_dd0ac")
 
 [node name="Player" type="CharacterBody3D" unique_id=1231109248 groups=["Player"]]
 collision_mask = 218
@@ -20,4 +67,29 @@ mesh = SubResource("CapsuleMesh_yf5fn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47780168, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=600198350]
-transform = Transform3D(1, 0, 0, 0, 0.91317576, 0.4075661, 0, -0.4075661, 0.91317576, 0, 0.06418514, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06418514, 0)
+
+[node name="GunPlaceHodler" type="Node3D" parent="Head" unique_id=1058409593]
+
+[node name="gunPlaceHolder" type="MeshInstance3D" parent="Head/GunPlaceHodler" unique_id=1949667765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40775684, -0.24594086, -0.53217757)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="gunPlaceHolder2" type="MeshInstance3D" parent="Head/GunPlaceHodler" unique_id=1489802159]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.40775684, -0.17525762, -0.6334195)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="ShootPoint" type="Marker3D" parent="Head" unique_id=1196600326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7976511)
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="Head" unique_id=1387134009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
+emitting = false
+amount = 22
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_yf5fn")
+draw_pass_1 = SubResource("QuadMesh_g4v7s")
+
+[node name="PlayerUI" parent="." unique_id=945100690 instance=ExtResource("3_mtuoh")]

@@ -6,18 +6,27 @@ extends Node3D
 @export var Rooms_Node: Node3D
 @export var room_spawn_distance = 15
 @export var number_of_items_to_spawn: int = 5
+@export var shop: PackedScene
 
+var spawn_shop_room: bool = false
 var items: Array[Node3D]
 var current_room: float = 0
 
 func spawn_room() -> void:
-	var spawn_boss_math = (current_room + 1) / 5
-	if spawn_boss_math == 1 or spawn_boss_math == 2 or spawn_boss_math == 3 or spawn_boss_math == 4:
+	var spawn_shop_math = (current_room + 1) / 5
+	if  spawn_shop_math == 1 or spawn_shop_math == 2 or spawn_shop_math == 3 or spawn_shop_math == 4:
 		boss_rooms.shuffle()
 		var next_room = boss_rooms.get(randi_range(0, boss_rooms.size() - 1)).instantiate()
 		next_room.global_position.y = -room_spawn_distance * current_room
 		next_room.room_number = current_room + 1
 		Rooms_Node.add_child(next_room)
+		spawn_shop_room = true
+	elif spawn_shop_room:
+		var next_room = shop.instantiate()
+		next_room.global_position.y = -room_spawn_distance * current_room
+		next_room.room_number = current_room + 1
+		Rooms_Node.add_child(next_room)
+		spawn_shop_room = false
 	else:
 		room_types.shuffle()
 		print(room_types.get(0))
