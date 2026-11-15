@@ -2,10 +2,12 @@ extends Node3D
 
 @onready var r_floor: MeshInstance3D = $StaticBody3D/Floor
 @onready var floor_collision: CollisionShape3D = $StaticBody3D/FloorCollision
-@onready var boss_spawn_point: Marker3D = $BossSpawnPoint
+@onready var the_sweeper_spawn_point: Marker3D = $TheSweeperSpawnPoint
 
 @export var boss_to_spawn: PackedScene
 @export var spawn_points: Array[Node3D]
+@export var is_boss_room: bool
+@export var the_sweeper: PackedScene
 
 var has_made_room: bool = false
 var room_number: int
@@ -18,8 +20,12 @@ func _ready() -> void:
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player") and !has_made_room:
 		SignalHub.emit_make_room()
-		SignalHub.emits_enemies_spawn_points(spawn_points)
 		has_made_room = true
+		SignalHub.emits_enemies_spawn_points(spawn_points, is_boss_room)
+		if is_boss_room:
+			var n_sweeper = the_sweeper.instantiate()
+			add_child(n_sweeper)
+			n_sweeper.global_position = the_sweeper_spawn_point.global_position
 
 func _process(delta: float) -> void:
 	if kill_floor:

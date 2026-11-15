@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cs0i1wa3pilv3"]
+
+[ext_resource type="Script" uid="uid://ckfghd1wxjd6h" path="res://Scenes/BossRooms/the_sweeper.gd" id="1_pvxik"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(30, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+albedo_color = Color(2.791627, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
+material = SubResource("StandardMaterial3D_57qmd")
+size = Vector3(30, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(30, 1.1, 1.1)
+
+[node name="TheSweeper" type="Node3D" unique_id=148927966]
+script = ExtResource("1_pvxik")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=310339449]
+collision_layer = 64
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=20538282]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1103364217]
+mesh = SubResource("BoxMesh_yf5fn")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1441999951]
+collision_layer = 0
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1790795629]
+shape = SubResource("BoxShape3D_yf5fn")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

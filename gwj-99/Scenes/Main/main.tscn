@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://jwtvgo5t3kj" path="res://Scenes/BossRooms/BossRoom.tscn" id="2_qw60k"]
 [ext_resource type="PackedScene" uid="uid://daxchovjtat4t" path="res://Scenes/enemies/enemies_spawner.tscn" id="4_5yls4"]
 [ext_resource type="PackedScene" uid="uid://ddctge8ub5jls" path="res://Scenes/Test/test_enemy_.tscn" id="5_p6jpk"]
+[ext_resource type="PackedScene" uid="uid://byaadh5t3ke7y" path="res://Scenes/Test/test_boss_.tscn" id="6_2a143"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qw60k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -45,6 +46,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 
 [node name="EnemiesSpawner" parent="." unique_id=793452604 node_paths=PackedStringArray("player", "enemies_parent") instance=ExtResource("4_5yls4")]
 enemies = Array[PackedScene]([ExtResource("5_p6jpk")])
+bosses = Array[PackedScene]([ExtResource("6_2a143")])
 player = NodePath("../Player")
 enemies_parent = NodePath("../Enemies")
 

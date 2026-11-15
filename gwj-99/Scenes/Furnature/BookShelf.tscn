@@ -12,10 +12,13 @@ size = Vector3(3, 5, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gsmt8"]
 size = Vector3(4, 5, 2)
 
-[node name="FurnatureBase" unique_id=261575318 instance=ExtResource("1_65svr")]
+[node name="FurnatureBase" unique_id=261575318 groups=["Can_be_destoryed"] instance=ExtResource("1_65svr")]
 item_to_replace_me = ExtResource("2_5ai1i")
 
-[node name="CollisionShape3D" parent="StaticBody3D" parent_id_path=PackedInt32Array(451077972) index="0" unique_id=645099119]
+[node name="StaticBody3D" parent="." index="0" unique_id=451077972]
+collision_mask = 72
+
+[node name="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=645099119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 

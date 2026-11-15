@@ -12,7 +12,7 @@ material = SubResource("StandardMaterial3D_yf5fn")
 
 [node name="Test_Enemy_" type="RigidBody3D" unique_id=1006896303]
 collision_layer = 2
-collision_mask = 43
+collision_mask = 235
 can_sleep = false
 script = ExtResource("1_ak07a")
 

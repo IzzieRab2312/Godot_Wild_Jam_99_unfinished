@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="GWJ 99"
+run/main_scene="uid://103kwistnpdn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -27,6 +28,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 Player=""
+Can_be_destoryed=""
 
 [input]
 
@@ -69,6 +71,7 @@ Test={
 3d_physics/layer_4="Items"
 3d_physics/layer_5="PlayerHurt"
 3d_physics/layer_6="EnemyHurt"
+3d_physics/layer_7="Floor/Walls"
 
 [physics]
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://jwtvgo5t3kj"]
 
 [ext_resource type="Script" uid="uid://cue4oxvso06sw" path="res://Scenes/Rooms/room_base.gd" id="1_xx0dm"]
+[ext_resource type="PackedScene" uid="uid://cs0i1wa3pilv3" path="res://Scenes/BossRooms/the_sweeper.tscn" id="2_0xxjm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3sl0q"]
 size = Vector3(30, 0.105, 30)
@@ -25,11 +26,14 @@ size = Vector2(30, 15)
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
 size = Vector3(30, 1, 30)
 
-[node name="RoomBase" type="Node3D" unique_id=922409374]
+[node name="BossRoom" type="Node3D" unique_id=922409374 node_paths=PackedStringArray("spawn_points")]
 script = ExtResource("1_xx0dm")
+spawn_points = [NodePath("BossSpawnPoint")]
+is_boss_room = true
+the_sweeper = ExtResource("2_0xxjm")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1176360929]
-collision_layer = 8
+collision_layer = 64
 collision_mask = 0
 
 [node name="FloorCollision" type="CollisionShape3D" parent="StaticBody3D" unique_id=1883772834]
@@ -81,5 +85,8 @@ shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=1211813298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.387205, -13.068241)
+
+[node name="TheSweeperSpawnPoint" type="Marker3D" parent="." unique_id=68440464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 18.951)
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

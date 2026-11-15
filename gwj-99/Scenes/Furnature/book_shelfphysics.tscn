@@ -8,7 +8,7 @@ size = Vector3(3, 5, 0.5)
 
 [node name="BookShelfphysics" type="RigidBody3D" unique_id=906697103]
 collision_layer = 8
-collision_mask = 11
+collision_mask = 75
 can_sleep = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1970763307]
