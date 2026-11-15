@@ -13,6 +13,11 @@ var mouse_sensitivity: float = .005
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func _ready():
+	await get_tree().create_timer(0.1).timeout
+	SignalHub.emit_player(self)
+	print("Player ready reached")
+
 func _physics_process(delta: float) -> void:
 	dir.z = Input.get_axis("move_forward", "move_backward")
 	dir.x = Input.get_axis("move_left", "move_right")
