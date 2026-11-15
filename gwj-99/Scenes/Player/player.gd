@@ -10,8 +10,11 @@ extends CharacterBody3D
 var dir: Vector3
 var mouse_sensitivity: float = .005
 
-func _ready() -> void:
+func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	await get_tree().create_timer(0.1).timeout
+	SignalHub.emit_player(self)
+	print("Player ready reached")
 
 func _physics_process(delta: float) -> void:
 	dir.z = Input.get_axis("move_forward", "move_backward")
