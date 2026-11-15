@@ -8,10 +8,8 @@ extends CharacterBody3D
 var dir: Vector3
 var mouse_sensitivity: float = .005
 
-func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await get_tree().create_timer(0.1).timeout
 	SignalHub.emit_player(self)
 	print("Player ready reached")
