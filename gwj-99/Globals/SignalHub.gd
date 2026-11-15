@@ -4,6 +4,7 @@ extends Node
 signal make_room
 signal destroy_current_rooms_floor(int)
 signal enemies_spawn_points(Array, bool)
+signal game_over
 
 func emits_enemies_spawn_points(Spawm_points: Array, is_boss_room: bool) -> void:
 	enemies_spawn_points.emit(Spawm_points, is_boss_room)
@@ -18,3 +19,6 @@ func emit_make_room() -> void:
 func emit_player(player_node : CharacterBody3D):
 	player.emit(player_node)
 	print("Emit player signal hub thing")
+
+func emit_game_over():
+	game_over.emit()
