@@ -79,4 +79,7 @@ collision_layer = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5449119, 0)
 shape = SubResource("BoxShape3D_yf5fn")
 
+[node name="BossSpawnPoint" type="Marker3D" parent="." unique_id=1211813298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.387205, -13.068241)
+
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

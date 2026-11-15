@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ddctge8ub5jls"]
+
+[ext_resource type="Script" uid="uid://ceu23tgtco03p" path="res://Scenes/Test/test_enemy_.gd" id="1_ak07a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_yf5fn")
+
+[node name="Test_Enemy_" type="RigidBody3D" unique_id=1006896303]
+collision_layer = 2
+collision_mask = 43
+can_sleep = false
+script = ExtResource("1_ak07a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=887019509]
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2130236031]
+mesh = SubResource("BoxMesh_g4v7s")

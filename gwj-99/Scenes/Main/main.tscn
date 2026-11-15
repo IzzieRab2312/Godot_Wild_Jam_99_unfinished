@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dr73vlb7g36ed" path="res://Scenes/Utilities/random_room_maker.tscn" id="1_1r6ip"]
 [ext_resource type="PackedScene" uid="uid://7ry44mcw3k4h" path="res://Scenes/Player/player.tscn" id="2_lixft"]
 [ext_resource type="PackedScene" uid="uid://jwtvgo5t3kj" path="res://Scenes/BossRooms/BossRoom.tscn" id="2_qw60k"]
+[ext_resource type="PackedScene" uid="uid://daxchovjtat4t" path="res://Scenes/enemies/enemies_spawner.tscn" id="4_5yls4"]
+[ext_resource type="PackedScene" uid="uid://ddctge8ub5jls" path="res://Scenes/Test/test_enemy_.tscn" id="5_p6jpk"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qw60k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -40,3 +42,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9594755, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1350186215]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 15, 0)
 mesh = SubResource("QuadMesh_g4v7s")
+
+[node name="EnemiesSpawner" parent="." unique_id=793452604 node_paths=PackedStringArray("player", "enemies_parent") instance=ExtResource("4_5yls4")]
+enemies = Array[PackedScene]([ExtResource("5_p6jpk")])
+player = NodePath("../Player")
+enemies_parent = NodePath("../Enemies")
+
+[node name="Enemies" type="Node3D" parent="." unique_id=426098517]
