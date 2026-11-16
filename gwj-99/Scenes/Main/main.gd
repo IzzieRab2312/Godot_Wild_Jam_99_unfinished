@@ -17,6 +17,6 @@ func _process(delta: float) -> void:
 
 func _on_room_destroy(room_destroyed):
 	print("Before await")
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(.5).timeout
 	navigation_region_3d.bake_navigation_mesh(true)
 	print("On room destroy main")

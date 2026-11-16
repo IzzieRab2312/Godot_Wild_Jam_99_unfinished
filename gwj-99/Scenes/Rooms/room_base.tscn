@@ -6,7 +6,7 @@
 size = Vector3(30, 0.105, 30)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(15, 0.105, 30)
+size = Vector3(15, 3.6901903, 30)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3sl0q"]
 transparency = 1
@@ -27,8 +27,6 @@ script = ExtResource("1_hs5m1")
 spawn_points = [NodePath("SpawnPoints/Node3D"), NodePath("SpawnPoints/Node3D2"), NodePath("SpawnPoints/Node3D3"), NodePath("SpawnPoints/Node3D4")]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1176360929]
-collision_layer = 64
-collision_mask = 0
 collision_layer = 8
 collision_mask = 8
 
@@ -37,19 +35,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0026245117, 0)
 shape = SubResource("BoxShape3D_3sl0q")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="StaticBody3D" unique_id=1495463420]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 15, 7.5, 0)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 16.792595, 7.5, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D" unique_id=1079711261]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -15, 7.5, 0)
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -16.73611, 7.5, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D" unique_id=444827665]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 7.5, -15)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 7.5, -16.783747)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D" unique_id=1186793579]
-transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 7.5, 15)
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 7.5, 16.790716)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Floor" type="MeshInstance3D" parent="StaticBody3D" unique_id=186419192]
@@ -82,15 +80,15 @@ shape = SubResource("BoxShape3D_yf5fn")
 [node name="SpawnPoints" type="Node3D" parent="." unique_id=1291410051]
 
 [node name="Node3D" type="Node3D" parent="SpawnPoints" unique_id=144173832]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.283875, 14.973795)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.283875, 11.998587)
 
 [node name="Node3D2" type="Node3D" parent="SpawnPoints" unique_id=126442310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.283875, -11.907654)
 
 [node name="Node3D3" type="Node3D" parent="SpawnPoints" unique_id=1164749627]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.795067, 1.283875, 0.6187897)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.970293, 1.283875, 0.6187897)
 
 [node name="Node3D4" type="Node3D" parent="SpawnPoints" unique_id=1036285169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.340007, 1.283875, 0.6187897)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.199477, 1.283875, 0.6187897)
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

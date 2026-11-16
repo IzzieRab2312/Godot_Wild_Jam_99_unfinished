@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		SPEED=10.0
 		
-	var dir= to_local(navigation_agent_3d.get_next_path_position()).normalized()
+	dir= to_local(navigation_agent_3d.get_next_path_position()).normalized()
 	velocity = dir*SPEED
 	#match state:
 		#State.IDLE:

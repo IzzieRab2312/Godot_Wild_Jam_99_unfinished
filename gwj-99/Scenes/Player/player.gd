@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 
 @export var speed: float = 10.0
-@export var jump_strength: float = 5.0
+@export var jump_strength: float = 10.0
 
 @onready var head: Node3D = $Head
 @onready var muzzle_flash: GPUParticles3D = $Head/MuzzleFlash
