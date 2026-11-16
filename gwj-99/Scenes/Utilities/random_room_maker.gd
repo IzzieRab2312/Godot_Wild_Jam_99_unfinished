@@ -17,23 +17,22 @@ func spawn_room() -> void:
 	if  spawn_shop_math == 1 or spawn_shop_math == 2 or spawn_shop_math == 3 or spawn_shop_math == 4:
 		boss_rooms.shuffle()
 		var next_room = boss_rooms.get(randi_range(0, boss_rooms.size() - 1)).instantiate()
+		Rooms_Node.add_child(next_room)
 		next_room.global_position.y = -room_spawn_distance * current_room
 		next_room.room_number = current_room + 1
-		Rooms_Node.add_child(next_room)
 		spawn_shop_room = true
 	elif spawn_shop_room:
 		var next_room = shop.instantiate()
+		Rooms_Node.add_child(next_room)
 		next_room.global_position.y = -room_spawn_distance * current_room
 		next_room.room_number = current_room + 1
-		Rooms_Node.add_child(next_room)
 		spawn_shop_room = false
 	else:
 		room_types.shuffle()
-		print(room_types.get(0))
 		var next_room = room_types.get(randi_range(0, room_types.size() - 1)).instantiate()
+		Rooms_Node.add_child(next_room)
 		next_room.global_position.y = -room_spawn_distance * current_room
 		next_room.room_number = current_room + 1
-		Rooms_Node.add_child(next_room)
 		for i in number_of_items_to_spawn:
 			make_item(next_room, current_room)
 	current_room += 1

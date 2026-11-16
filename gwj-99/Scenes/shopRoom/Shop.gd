@@ -18,12 +18,16 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		has_made_room = true
 
 func _process(delta: float) -> void:
-	if kill_floor:
-		r_floor.transparency += 0.1
-	if r_floor.transparency >= 1:
-		if floor_collision:
-			floor_collision.queue_free()
-			GlobalVars.current_room += 1
+	if r_floor:
+		if kill_floor:
+			r_floor.transparency += 0.1
+		if r_floor.transparency >= 1:
+			if floor_collision:
+				floor_collision.queue_free()
+				r_floor.queue_free()
+				kill_floor = false
+				GlobalVars.current_room += 1
+
 
 
 func Check_room_number(room_to_be_Destroyed__number: int) -> void:

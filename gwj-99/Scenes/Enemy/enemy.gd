@@ -1,7 +1,7 @@
 extends CharacterBody3D
 
 # CONSTANTS
-@export var SPEED: float = 10.0
+@export var SPEED: float
 var dir: Vector3
 @onready var timer: Timer = $Timer
 
@@ -11,19 +11,19 @@ var state : State = State.IDLE
 var idle_wait_time : float = 1.5
 var idle_timer_count : float = 0
 var player:CharacterBody3D
+var health: int = 100
+
 # NODES
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
 
 func _ready():
 	SignalHub.player.connect(_on_player)
-	print("Enemy ready reached")
 	
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
-		SPEED = 100
-		velocity += get_gravity()*delta*4
+		SPEED = 30.0
 	else:
-		SPEED=10.0
+		SPEED=5.0
 		
 	dir= to_local(navigation_agent_3d.get_next_path_position()).normalized()
 	velocity = dir*SPEED
@@ -56,10 +56,18 @@ func _physics_process(delta: float) -> void:
 	#print("Moving")
 	#velocity = direction*SPEED
 
+func take_damage(damage_amount: int) -> void:
+	health -= damage_amount
+	if health <= 0:
+		die()
+
+func die() -> void:
+	queue_free()
+	SignalHub.emit_enemy_died()
+
 func _on_player(player_node):
-	print("Reached on player")
 	player = player_node
-	
+
 
 func get_new_target_location():
 	var offset_x = randf_range(0.5,1.5) * (-1 if randf()<0.5 else 1)
@@ -71,4 +79,3 @@ func _on_timer_timeout() -> void:
 	if player != null:
 		var next_position = player.global_position
 		navigation_agent_3d.target_position = next_position
-		print("Its on timer time out")

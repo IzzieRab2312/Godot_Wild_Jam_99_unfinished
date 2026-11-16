@@ -22,6 +22,7 @@ sky = SubResource("Sky_5yls4")
 glow_enabled = true
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_mtopm"]
+region_min_size = 40.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
 size = Vector2(30, 30)
@@ -60,3 +61,8 @@ player = NodePath("../Player")
 enemies_parent = NodePath("../Enemies")
 
 [node name="Enemies" type="Node3D" parent="." unique_id=426098517]
+
+[node name="Timer" type="Timer" parent="." unique_id=896678429]
+wait_time = 60.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

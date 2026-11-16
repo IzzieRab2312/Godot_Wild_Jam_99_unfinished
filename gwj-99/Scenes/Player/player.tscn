@@ -54,10 +54,11 @@ particles_anim_loop = false
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_dd0ac")
 
-[node name="Player" type="CharacterBody3D" unique_id=1231109248 groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1231109248 node_paths=PackedStringArray("muzzle_flashes") groups=["Player"]]
 collision_mask = 218
 script = ExtResource("1_uvnfx")
 bullet = ExtResource("2_mtuoh")
+muzzle_flashes = [NodePath("Head/MuzzleFlash"), NodePath("Head/MuzzleFlash2"), NodePath("Head/MuzzleFlash3")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1203959201]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -91,6 +92,29 @@ amount = 22
 lifetime = 0.2
 one_shot = true
 explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_yf5fn")
+draw_pass_1 = SubResource("QuadMesh_g4v7s")
+
+[node name="MuzzleFlash2" type="GPUParticles3D" parent="Head" unique_id=560694384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
+emitting = false
+amount = 22
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_yf5fn")
+draw_pass_1 = SubResource("QuadMesh_g4v7s")
+
+[node name="MuzzleFlash3" type="GPUParticles3D" parent="Head" unique_id=690994481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
+emitting = false
+amount = 22
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
 process_material = SubResource("ParticleProcessMaterial_yf5fn")
 draw_pass_1 = SubResource("QuadMesh_g4v7s")
 

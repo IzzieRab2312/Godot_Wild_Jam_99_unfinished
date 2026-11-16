@@ -6,6 +6,7 @@ extends Area3D
 
 var direction: Vector3
 var speed = 20.0
+var damage = 20
 
 func _process(delta: float) -> void:
 	if !direction: return
@@ -14,7 +15,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Enemy"):
-		body.take_damage(10.0)
+		body.take_damage(damage)
 	mesh_instance_3d.visible = false
 	collision_shape_3d.disabled = true
 	gpu_particles_3d.emitting = true
