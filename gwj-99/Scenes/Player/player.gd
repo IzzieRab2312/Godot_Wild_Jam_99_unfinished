@@ -59,3 +59,4 @@ func damage(value):
 		is_dead=true
 		SignalHub.game_over.emit()
 	health_bar.health = health
+	
