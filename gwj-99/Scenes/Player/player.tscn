@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://7ry44mcw3k4h"]
 
 [ext_resource type="Script" uid="uid://c818jom0mu4ei" path="res://Scenes/Player/player.gd" id="1_uvnfx"]
+[ext_resource type="PackedScene" uid="uid://bky48p5xctiv5" path="res://Scenes/Player/Bullet.tscn" id="2_mtuoh"]
 [ext_resource type="Texture2D" uid="uid://giqddwcskk5g" path="res://assets/prticles/dot_small.png" id="2_xpcdj"]
 [ext_resource type="PackedScene" uid="uid://it6k000xp0fu" path="res://Scenes/Player/player_ui.tscn" id="3_mtuoh"]
 
@@ -56,6 +57,7 @@ material = SubResource("StandardMaterial3D_dd0ac")
 [node name="Player" type="CharacterBody3D" unique_id=1231109248 groups=["Player"]]
 collision_mask = 218
 script = ExtResource("1_uvnfx")
+bullet = ExtResource("2_mtuoh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1203959201]
 shape = SubResource("CapsuleShape3D_g4v7s")
@@ -80,7 +82,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.40
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="ShootPoint" type="Marker3D" parent="Head" unique_id=1196600326]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7976511)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40722457, -0.16943473, -0.7925919)
 
 [node name="MuzzleFlash" type="GPUParticles3D" parent="Head" unique_id=1387134009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
@@ -91,5 +93,12 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_yf5fn")
 draw_pass_1 = SubResource("QuadMesh_g4v7s")
+
+[node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=1198012772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2122271, 0)
+target_position = Vector3(0, 0, -30)
+
+[node name="RaycastEdn" type="Node3D" parent="Head/RayCast3D" unique_id=739933818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
 
 [node name="PlayerUI" parent="." unique_id=945100690 instance=ExtResource("3_mtuoh")]

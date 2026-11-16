@@ -8,8 +8,8 @@ radius = 0.04
 height = 0.16
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
-radius = 0.04
-height = 0.16
+radius = 0.05
+height = 0.17
 
 [sub_resource type="Curve" id="Curve_2120o"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7432433, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -43,9 +43,9 @@ particles_anim_loop = false
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_04efs")
 
-[node name="Bullet" type="Area3D" unique_id=365846977]
+[node name="Bullet" type="Area3D" unique_id=172772548]
 collision_layer = 32
-collision_mask = 40
+collision_mask = 104
 script = ExtResource("1_0ls0f")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=892806583]
@@ -57,11 +57,13 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0
 shape = SubResource("CapsuleShape3D_yf5fn")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=2052261238]
-visible = false
+emitting = false
 amount = 51
 lifetime = 0.2
+one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_t0dv3")
 draw_pass_1 = SubResource("QuadMesh_g4v7s")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="GPUParticles3D" to="." method="_on_gpu_particles_3d_finished"]

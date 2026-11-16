@@ -3,9 +3,13 @@ extends CharacterBody3D
 
 @export var speed: float = 10.0
 @export var jump_strength: float = 10.0
+@export var bullet: PackedScene
 
 @onready var head: Node3D = $Head
 @onready var muzzle_flash: GPUParticles3D = $Head/MuzzleFlash
+@onready var shoot_point: Marker3D = $Head/ShootPoint
+@onready var ray_cast_3d: RayCast3D = $Head/RayCast3D
+@onready var raycast_edn: Node3D = $Head/RayCast3D/RaycastEdn
 
 var dir: Vector3
 var mouse_sensitivity: float = .005
@@ -26,6 +30,14 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y += jump_strength * 2
 	
+	if Input.is_action_just_pressed("Shoot"):
+		var n_bullet = bullet.instantiate()
+		muzzle_flash.emitting = true
+		get_parent().add_child(n_bullet)
+		n_bullet.global_position = shoot_point.global_position
+		n_bullet.global_rotation = shoot_point.global_rotation
+		n_bullet.direction = get_direction()
+	
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	
@@ -33,6 +45,16 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Test"):
 		SignalHub.emit_DCRF(GlobalVars.current_room)
 		print("current room is ", GlobalVars.current_room)
+
+func get_direction() -> Vector3:
+	var target: Vector3
+	
+	if ray_cast_3d.is_colliding():
+		target = ray_cast_3d.get_collision_point()
+	else:
+		target = raycast_edn.global_position
+	
+	return shoot_point.global_position.direction_to(target)
 
 func _input(event) -> void:
 	if event is InputEventMouseMotion:
