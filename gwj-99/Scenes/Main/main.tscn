@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://daxchovjtat4t" path="res://Scenes/enemies/enemies_spawner.tscn" id="4_5yls4"]
 [ext_resource type="PackedScene" uid="uid://ddctge8ub5jls" path="res://Scenes/Test/test_enemy_.tscn" id="5_p6jpk"]
 [ext_resource type="PackedScene" uid="uid://byaadh5t3ke7y" path="res://Scenes/Test/test_boss_.tscn" id="6_2a143"]
-[ext_resource type="PackedScene" uid="uid://b6o86un05jtsq" path="res://Scenes/HealthBar/health_bar.tscn" id="8_y3v7k"]
-[ext_resource type="PackedScene" uid="uid://ci57fts4g8ovw" path="res://Scenes/GameOver/game_over_screen.tscn" id="9_hryqi"]
+[ext_resource type="PackedScene" uid="uid://b6o86un05jtsq" path="res://Scenes/UI Components/HealthBar/health_bar.tscn" id="8_y3v7k"]
+[ext_resource type="PackedScene" uid="uid://ci57fts4g8ovw" path="res://Scenes/UI Components/GameOver/game_over_screen.tscn" id="9_hryqi"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qw60k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

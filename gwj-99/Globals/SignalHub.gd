@@ -5,6 +5,7 @@ signal make_room
 signal destroy_current_rooms_floor(int)
 signal enemies_spawn_points(Array, bool)
 signal game_over
+signal restart
 
 func emits_enemies_spawn_points(Spawm_points: Array, is_boss_room: bool) -> void:
 	enemies_spawn_points.emit(Spawm_points, is_boss_room)

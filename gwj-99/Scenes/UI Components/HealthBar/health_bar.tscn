@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6o86un05jtsq"]
 
-[ext_resource type="Script" uid="uid://5eldv67jwrpv" path="res://Scenes/HealthBar/health_bar.gd" id="1_xg8ul"]
+[ext_resource type="Script" uid="uid://5eldv67jwrpv" path="res://Scenes/UI Components/HealthBar/health_bar.gd" id="1_xg8ul"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8qmx4"]
 
@@ -45,3 +45,5 @@ show_percentage = false
 [node name="Timer" type="Timer" parent="." unique_id=1095994042]
 wait_time = 0.4
 one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
