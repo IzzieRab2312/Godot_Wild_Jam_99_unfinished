@@ -22,8 +22,10 @@ func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		SPEED = 100
 		velocity += get_gravity()*delta*4
+		set_collision_mask_value(4,false)
 	else:
 		SPEED=10.0
+		set_collision_mask_value(4,true)
 		
 	var dir= to_local(navigation_agent_3d.get_next_path_position()).normalized()
 	velocity = dir*SPEED
@@ -71,4 +73,3 @@ func _on_timer_timeout() -> void:
 	if player != null:
 		var next_position = player.global_position
 		navigation_agent_3d.target_position = next_position
-		print("Its on timer time out")

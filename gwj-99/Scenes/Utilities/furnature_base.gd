@@ -18,7 +18,7 @@ func turn_into_physics(room_destryed_number: int) -> void:
 	if room_destryed_number == room_number:
 		static_body_3d.queue_free()
 		var n_item = item_to_replace_me.instantiate()
-		get_parent().add_child(n_item)
+		get_parent().get_parent().get_parent().get_parent().add_child(n_item)
 		n_item.global_position = global_position
 		n_item.global_rotation = global_rotation
 		queue_free()

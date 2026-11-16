@@ -53,6 +53,10 @@ particles_anim_loop = false
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_dd0ac")
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ejki1"]
+radius = 0.5834961
+height = 2.1201172
+
 [node name="Player" type="CharacterBody3D" unique_id=1231109248 groups=["Player"]]
 collision_mask = 218
 script = ExtResource("1_uvnfx")
@@ -93,3 +97,11 @@ process_material = SubResource("ParticleProcessMaterial_yf5fn")
 draw_pass_1 = SubResource("QuadMesh_g4v7s")
 
 [node name="PlayerUI" parent="." unique_id=945100690 instance=ExtResource("3_mtuoh")]
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=24212818]
+collision_mask = 11
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=711780544]
+shape = SubResource("CapsuleShape3D_ejki1")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

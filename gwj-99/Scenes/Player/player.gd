@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var muzzle_flash: GPUParticles3D = $Head/MuzzleFlash
 @onready var health_bar: ProgressBar = $"../PlayerUI/HealthBar"
+@onready var hitbox: Area3D = $Hitbox
 
 var dir: Vector3
 var mouse_sensitivity: float = .005
@@ -26,7 +27,6 @@ func _physics_process(delta: float) -> void:
 	dir = (transform.basis * Vector3(dir.x, 0, dir.z)).normalized()
 	if !is_on_floor():
 		velocity += get_gravity() * delta * 2
-	
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y += jump_strength * 2
 	
@@ -60,3 +60,9 @@ func damage(value):
 		SignalHub.game_over.emit()
 	health_bar.health = health
 	
+
+func _on_hitbox_body_entered(body: Node3D) -> void:
+	if body.is_in_group("Enemy"):
+		while is_instance_valid(body) and hitbox.overlaps_body(body) and not is_dead:
+			damage(10)
+			await get_tree().create_timer(0.5).timeout
