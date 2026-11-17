@@ -17,7 +17,8 @@ func _ready() -> void:
 	SignalHub.destroy_current_rooms_floor.connect(Check_room_number)
 	if is_boss_room:
 		the_sweeper_spawn_point = $TheSweeperSpawnPoint
-
+		r_floor = $NavigationRegion3D/StaticBody3D/Floor
+		floor_collision = $NavigationRegion3D/StaticBody3D/FloorCollision
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player") and !has_made_room:

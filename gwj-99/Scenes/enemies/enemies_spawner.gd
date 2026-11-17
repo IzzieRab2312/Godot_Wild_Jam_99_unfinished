@@ -29,19 +29,18 @@ func get_new_spawn_points(new_spawn_points: Array, is_boss_room) -> void:
 func spawn_wave(enemies_to_spawn: int, enemies_Array: Array) -> void:
 	print(spawn_points.size(), " ", spawn_points.size())
 	enemies_Array = spawn_points.duplicate()
-	if enemies_Array.size() != 0:
-		if is_spawning_in_boss_room:
-				var n_boss = bosses.get(randi_range(0, bosses.size() - 1)).instantiate()
-				enemies_parent.add_child(n_boss)
-				n_boss.global_position = enemies_Array.get(randi_range(0, enemies_Array.size() - 1)).global_position
-				n_boss.player = player
-		else:
-			enemies_alive = enemies_to_spawn
-			for i in enemies_to_spawn:
-				print(spawn_points.size())
-				spawn_points.shuffle()
-				var n_enemy = enemies.get(randi_range(0, enemies.size() - 1)).instantiate()
-				enemies_parent.add_child(n_enemy)
-				n_enemy.global_position = enemies_Array.get(0).global_position
-				n_enemy.player = player
-				enemies_Array.remove_at(0)
+	if is_spawning_in_boss_room:
+			var n_boss = bosses.get(randi_range(0, bosses.size() - 1)).instantiate()
+			enemies_parent.add_child(n_boss)
+			n_boss.global_position = enemies_Array.get(randi_range(0, enemies_Array.size() - 1)).global_position
+			n_boss.player = player
+	else:
+		enemies_alive = enemies_to_spawn
+		for i in enemies_to_spawn:
+			print(spawn_points.size())
+			spawn_points.shuffle()
+			var n_enemy = enemies.get(randi_range(0, enemies.size() - 1)).instantiate()
+			enemies_parent.add_child(n_enemy)
+			n_enemy.global_position = enemies_Array.get(0).global_position
+			n_enemy.player = player
+			enemies_Array.remove_at(0)

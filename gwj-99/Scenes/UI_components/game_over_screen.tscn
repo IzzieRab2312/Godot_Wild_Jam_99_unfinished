@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cyyhvo1hyk8ky"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+
+[sub_resource type="FontVariation" id="FontVariation_d0u6y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yf5fn"]
+font = SubResource("FontVariation_d0u6y")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[node name="GameOverScreen" type="ColorRect" unique_id=1095431765]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.33333334)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1526319477]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -201.0
+offset_top = -230.0
+offset_right = 201.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1408218200]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=192387458]
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=897331018]
+layout_mode = 2
+text = "STATS"
+
+[node name="GameOverLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1997827960]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_yf5fn")
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1740994293]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "RESTART"
+
+[node name="MainMenuButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=271491017]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1220719586]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "QUIT"

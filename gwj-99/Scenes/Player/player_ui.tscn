@@ -1,5 +1,13 @@
 [gd_scene format=3 uid="uid://it6k000xp0fu"]
 
+[ext_resource type="Script" uid="uid://css5ie62lduog" path="res://Scenes/Player/player_ui.gd" id="1_s36ss"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.20181596, 7.069204e-08, 5.4147094e-08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.9393926, 0.20383263, 5.7756904e-07, 1)
+
 [node name="PlayerUI" type="Control" unique_id=945100690]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +15,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_s36ss")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1910257860]
 layout_mode = 1
@@ -21,3 +30,36 @@ offset_right = 2.5
 offset_bottom = 2.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="BossBar" type="ProgressBar" parent="." unique_id=1824550376]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -238.0
+offset_top = 29.0
+offset_right = 239.0
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_yf5fn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_g4v7s")
+max_value = 500.0
+step = 1.0
+value = 450.0
+show_percentage = false
+
+[node name="BossName" type="Label" parent="BossBar" unique_id=1474192277]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.5
+offset_top = -11.5
+offset_right = 78.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
