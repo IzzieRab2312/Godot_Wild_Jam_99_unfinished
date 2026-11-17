@@ -24,6 +24,7 @@ func _ready():
 	await get_tree().create_timer(0.1).timeout
 	SignalHub.emit_player(self)
 	health_bar.init_health(health)
+	
 
 func _physics_process(delta: float) -> void:
 	dir.z = Input.get_axis("move_forward", "move_backward")
@@ -35,16 +36,17 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y += jump_strength * 2
 	
-	#if Input.is_action_just_pressed("Shoot"):
-		#var n_bullet = bullet.instantiate()
-		#muzzle_flashes.get(current_muzzle_flash).emitting = true
-		#get_parent().add_child(n_bullet)
-		#n_bullet.global_position = shoot_point.global_position
-		#n_bullet.global_rotation = shoot_point.global_rotation
-		#n_bullet.direction = get_direction()
-		#current_muzzle_flash += 1
-		#if current_muzzle_flash >= muzzle_flashes.size():
-			#current_muzzle_flash = 0
+	if Input.is_action_just_pressed("Shoot"):
+		var n_bullet = bullet.instantiate()
+		muzzle_flashes.get(current_muzzle_flash).emitting = true
+		get_parent().add_child(n_bullet)
+		n_bullet.shooter = self
+		n_bullet.global_position = shoot_point.global_position
+		n_bullet.global_rotation = shoot_point.global_rotation
+		n_bullet.direction = get_direction()
+		current_muzzle_flash += 1
+		if current_muzzle_flash >= muzzle_flashes.size():
+			current_muzzle_flash = 0
 	
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed

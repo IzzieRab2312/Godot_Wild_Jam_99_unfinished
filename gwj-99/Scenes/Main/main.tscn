@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://jwtvgo5t3kj" path="res://Scenes/BossRooms/BossRoom.tscn" id="2_qw60k"]
 [ext_resource type="PackedScene" uid="uid://dyca6b3plys74" path="res://Scenes/shopRoom/shop_room.tscn" id="3_xlvfx"]
 [ext_resource type="PackedScene" uid="uid://daxchovjtat4t" path="res://Scenes/enemies/enemies_spawner.tscn" id="4_5yls4"]
+[ext_resource type="Texture2D" uid="uid://giqddwcskk5g" path="res://assets/prticles/dot_small.png" id="6_4e4y2"]
 [ext_resource type="PackedScene" uid="uid://ck7i4um4qnpv5" path="res://Scenes/Enemy/enemy.tscn" id="6_xlvfx"]
 [ext_resource type="PackedScene" uid="uid://cql4na0tgj2m0" path="res://Scenes/Boss/boss.tscn" id="8_y3v7k"]
 [ext_resource type="PackedScene" uid="uid://dfggnk5b33d0l" path="res://Scenes/UI_components/health_bar.tscn" id="9_hryqi"]
@@ -25,6 +26,48 @@ sky = SubResource("Sky_5yls4")
 glow_enabled = true
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_mtopm"]
+
+[sub_resource type="Gradient" id="Gradient_6t3k2"]
+offsets = PackedFloat32Array(0.07377049, 1)
+colors = PackedColorArray(1, 0.21568628, 0.2901961, 1, 1, 0.37428686, 0.23332667, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xpcdj"]
+gradient = SubResource("Gradient_6t3k2")
+
+[sub_resource type="Curve" id="Curve_vk4q2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.81081086, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.434993, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_57qmd"]
+curve = SubResource("Curve_vk4q2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wliom"]
+lifetime_randomness = 0.23
+direction = Vector3(0, 0, -1)
+spread = 25.941
+initial_velocity_min = 1.0
+initial_velocity_max = 1.5
+gravity = Vector3(0, 0, 0)
+scale_min = 0.01
+scale_max = 0.049999997
+scale_curve = SubResource("CurveTexture_57qmd")
+color = Color(7.464185, 3.0760725, 2.9363234, 1)
+color_ramp = SubResource("GradientTexture1D_xpcdj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dd0ac"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_4e4y2")
+uv1_scale = Vector3(1.04, 1.04, 1.04)
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_2ok46"]
+material = SubResource("StandardMaterial3D_dd0ac")
 
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
 size = Vector2(30, 30)
@@ -54,7 +97,40 @@ shop = ExtResource("3_xlvfx")
 
 [node name="Player" parent="." unique_id=1231109248 node_paths=PackedStringArray("muzzle_flashes") instance=ExtResource("2_lixft")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9594755, 0)
-muzzle_flashes = []
+muzzle_flashes = [NodePath("MuzzleFlash"), NodePath("MuzzleFlash2"), NodePath("MuzzleFlash3")]
+
+[node name="MuzzleFlash" type="GPUParticles3D" parent="Player" unique_id=1804840355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
+emitting = false
+amount = 22
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_wliom")
+draw_pass_1 = SubResource("QuadMesh_2ok46")
+
+[node name="MuzzleFlash2" type="GPUParticles3D" parent="Player" unique_id=1373735926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
+emitting = false
+amount = 22
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_wliom")
+draw_pass_1 = SubResource("QuadMesh_2ok46")
+
+[node name="MuzzleFlash3" type="GPUParticles3D" parent="Player" unique_id=1717427924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
+emitting = false
+amount = 22
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_wliom")
+draw_pass_1 = SubResource("QuadMesh_2ok46")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1350186215]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 15, 0)

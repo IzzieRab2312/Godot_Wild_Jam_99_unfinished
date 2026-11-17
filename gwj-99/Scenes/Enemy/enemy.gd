@@ -12,12 +12,14 @@ var idle_wait_time : float = 1.5
 var idle_timer_count : float = 0
 var player:CharacterBody3D
 var health: int = 100
+var bullet_scene = preload("res://Scenes/Player/bullet.tscn")
 
 # NODES
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
 
 func _ready():
 	SignalHub.player.connect(_on_player)
+	
 	
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
