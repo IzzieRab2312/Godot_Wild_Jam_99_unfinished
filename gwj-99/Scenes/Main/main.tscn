@@ -3,11 +3,19 @@
 [ext_resource type="PackedScene" uid="uid://dr73vlb7g36ed" path="res://Scenes/Utilities/random_room_maker.tscn" id="1_1r6ip"]
 [ext_resource type="Script" uid="uid://claswdtrv6000" path="res://Scenes/Main/main.gd" id="1_5yls4"]
 [ext_resource type="PackedScene" uid="uid://7ry44mcw3k4h" path="res://Scenes/Player/player.tscn" id="2_lixft"]
-[ext_resource type="PackedScene" uid="uid://jwtvgo5t3kj" path="res://Scenes/BossRooms/BossRoom.tscn" id="2_qw60k"]
 [ext_resource type="PackedScene" uid="uid://dyca6b3plys74" path="res://Scenes/shopRoom/shop_room.tscn" id="3_xlvfx"]
 [ext_resource type="PackedScene" uid="uid://daxchovjtat4t" path="res://Scenes/enemies/enemies_spawner.tscn" id="4_5yls4"]
+<<<<<<< HEAD
 [ext_resource type="PackedScene" uid="uid://ck7i4um4qnpv5" path="res://Scenes/Enemy/enemy.tscn" id="6_xlvfx"]
 [ext_resource type="PackedScene" uid="uid://cql4na0tgj2m0" path="res://Scenes/Boss/boss.tscn" id="8_y3v7k"]
+=======
+[ext_resource type="PackedScene" uid="uid://ddctge8ub5jls" path="res://Scenes/Test/test_enemy_.tscn" id="5_p6jpk"]
+[ext_resource type="PackedScene" uid="uid://byaadh5t3ke7y" path="res://Scenes/Test/test_boss_.tscn" id="6_2a143"]
+[ext_resource type="PackedScene" uid="uid://ck7i4um4qnpv5" path="res://Scenes/Enemy/enemy.tscn" id="8_imbg2"]
+[ext_resource type="PackedScene" uid="uid://b6o86un05jtsq" path="res://Scenes/UI Components/HealthBar/health_bar.tscn" id="8_y3v7k"]
+[ext_resource type="PackedScene" uid="uid://ci57fts4g8ovw" path="res://Scenes/UI Components/GameOver/game_over_screen.tscn" id="9_hryqi"]
+[ext_resource type="Script" uid="uid://1cl1fttsso32" path="res://Scenes/GameOver/game_over_manager.gd" id="11_hfg1r"]
+>>>>>>> GameOver
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qw60k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -31,6 +39,9 @@ size = Vector3(1000, 3.69, 37.099)
 
 [node name="Main" type="Node3D" unique_id=2065295986]
 script = ExtResource("1_5yls4")
+
+[node name="Enemy" parent="." unique_id=188142828 instance=ExtResource("8_imbg2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0245776, 2.942728, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=860596128]
 environment = SubResource("Environment_p6jpk")
@@ -64,6 +75,7 @@ enemies_parent = NodePath("../Enemies")
 
 [node name="Enemies" type="Node3D" parent="." unique_id=426098517]
 
+<<<<<<< HEAD
 [node name="Timer" type="Timer" parent="." unique_id=896678429]
 wait_time = 60.0
 
@@ -87,3 +99,15 @@ transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4
 shape = SubResource("BoxShape3D_y3v7k")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+=======
+[node name="PlayerUI" type="CanvasLayer" parent="." unique_id=478542077]
+
+[node name="HealthBar" parent="PlayerUI" unique_id=2050488742 instance=ExtResource("8_y3v7k")]
+
+[node name="GameOverScreen" parent="PlayerUI" unique_id=562860781 instance=ExtResource("9_hryqi")]
+unique_name_in_owner = true
+visible = false
+
+[node name="GameOverManager" type="Node3D" parent="." unique_id=1014464491]
+script = ExtResource("11_hfg1r")
+>>>>>>> GameOver

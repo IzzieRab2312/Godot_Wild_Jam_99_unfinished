@@ -10,8 +10,13 @@
 albedo_color = Color(1, 0.34509805, 0.19215687, 1)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1231109248 groups=["Enemy"]]
+<<<<<<< HEAD
 collision_layer = 34
 collision_mask = 75
+=======
+collision_layer = 2
+collision_mask = 67
+>>>>>>> GameOver
 script = ExtResource("1_mw074")
 SPEED = 2.0
 

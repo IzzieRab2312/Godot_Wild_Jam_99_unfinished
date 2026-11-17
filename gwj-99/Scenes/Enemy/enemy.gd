@@ -21,9 +21,18 @@ func _ready():
 	
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
+<<<<<<< HEAD
 		SPEED = 30.0
 	else:
 		SPEED=5.0
+=======
+		SPEED = 100
+		velocity += get_gravity()*delta*4
+		set_collision_mask_value(4,false)
+	else:
+		SPEED=10.0
+		set_collision_mask_value(4,true)
+>>>>>>> GameOver
 		
 	dir= to_local(navigation_agent_3d.get_next_path_position()).normalized()
 	velocity = dir*SPEED
