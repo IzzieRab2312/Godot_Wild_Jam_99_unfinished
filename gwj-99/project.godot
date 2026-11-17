@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="GWJ 99 (Copy)"
+config/name="GWJ 99"
 run/main_scene="uid://103kwistnpdn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
