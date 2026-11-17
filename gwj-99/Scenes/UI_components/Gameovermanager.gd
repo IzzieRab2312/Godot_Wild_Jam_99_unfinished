@@ -29,4 +29,5 @@ func _on_quit_pressed():
 	get_tree().quit()
 
 func _on_mainmenu_pressed():
+	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/mainmenu/main_menu.tscn")
