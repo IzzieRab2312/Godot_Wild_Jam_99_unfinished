@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://css5ie62lduog" path="res://Scenes/Player/player_ui.gd" id="1_s36ss"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0.20181596, 7.069204e-08, 5.4147094e-08, 1)
+bg_color = Color(0.2, 0, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
-bg_color = Color(0.9393926, 0.20383263, 5.7756904e-07, 1)
+bg_color = Color(1, 0.18431373, 0.23529412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s36ss"]
+bg_color = Color(0.2, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqcsj"]
+bg_color = Color(0.69060373, 1.688186e-05, 0.07535418, 1)
 
 [node name="PlayerUI" type="Control" unique_id=945100690]
 layout_mode = 3
@@ -33,6 +39,7 @@ grow_vertical = 2
 
 [node name="BossBar" type="ProgressBar" parent="." unique_id=1824550376]
 visible = false
+z_index = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -46,7 +53,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_yf5fn")
 theme_override_styles/fill = SubResource("StyleBoxFlat_g4v7s")
 max_value = 500.0
 step = 1.0
-value = 450.0
+value = 300.0
 show_percentage = false
 
 [node name="BossName" type="Label" parent="BossBar" unique_id=1474192277]
@@ -63,3 +70,21 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="BossBar" unique_id=2046187524]
+
+[node name="bossDamageBar" type="ProgressBar" parent="BossBar" unique_id=1896617927]
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_s36ss")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nqcsj")
+max_value = 500.0
+value = 400.0
+show_percentage = false
+
+[connection signal="timeout" from="BossBar/Timer" to="." method="_on_timer_timeout"]

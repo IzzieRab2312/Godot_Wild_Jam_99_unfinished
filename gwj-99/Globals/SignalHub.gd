@@ -9,6 +9,18 @@ signal Boss_takes_damage(new_health: int)
 signal boss_fight_started(boss_name: String, boss_max_health: int)
 signal boss_defeate
 signal game_over
+signal shop_buy_button_pressed(String, int)
+signal player_change_health(int)
+signal player_change_DMG(int)
+
+func emit_player_change_DMG(new_multiplier: int) -> void:
+	player_change_DMG.emit(new_multiplier)
+
+func emit_player_change_health(value: int) -> void:
+	player_change_health.emit(value)
+
+func emit_shop_buy_button_pressed(effecting: int, value: int) -> void:
+	shop_buy_button_pressed.emit(effecting, value)
 
 func emit_boss_defeated() -> void:
 	boss_defeate.emit()

@@ -32,7 +32,7 @@ offset_right = 240.0
 offset_bottom = 27.0
 theme_override_styles/background = SubResource("StyleBoxFlat_hntru")
 theme_override_styles/fill = SubResource("StyleBoxFlat_u6yo8")
-value = 80.0
+value = 100.0
 show_percentage = false
 
 [node name="Timer" type="Timer" parent="." unique_id=1295438108]

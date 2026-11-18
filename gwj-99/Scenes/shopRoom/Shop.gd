@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var r_floor: MeshInstance3D = $StaticBody3D/Floor
 @onready var floor_collision: CollisionShape3D = $StaticBody3D/FloorCollision
+@onready var shop_stuff: Control = $ShopStuff
 
 
 var has_made_room: bool = false
@@ -28,8 +29,6 @@ func _process(delta: float) -> void:
 				kill_floor = false
 				GlobalVars.current_room += 1
 
-
-
 func Check_room_number(room_to_be_Destroyed__number: int) -> void:
 	if room_number == room_to_be_Destroyed__number:
 		destroy_floor()
@@ -37,3 +36,12 @@ func Check_room_number(room_to_be_Destroyed__number: int) -> void:
 func destroy_floor() -> void:
 	kill_floor = true
 	
+
+
+func _on_area_3d_2_body_entered(body: Node3D) -> void:
+	shop_stuff.show()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _on_area_3d_2_body_exited(body: Node3D) -> void:
+	shop_stuff.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

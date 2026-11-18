@@ -10,10 +10,11 @@ var spawn_points: Array
 var is_spawning_in_boss_room: bool
 var enemies_alive: int
 
+
 func _ready() -> void:
 	SignalHub.enemies_spawn_points.connect(get_new_spawn_points)
 	SignalHub.enemy_died.connect(on_enemy_died)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.1).timeout
 	spawn_wave(randi_range(3, 9), spawn_points.duplicate(true))
 
 func on_enemy_died() -> void:
@@ -42,5 +43,5 @@ func spawn_wave(enemies_to_spawn: int, enemies_Array: Array) -> void:
 			var n_enemy = enemies.get(randi_range(0, enemies.size() - 1)).instantiate()
 			enemies_parent.add_child(n_enemy)
 			n_enemy.global_position = enemies_Array.get(0).global_position
-			n_enemy.player = player
 			enemies_Array.remove_at(0)
+			n_enemy.player = player

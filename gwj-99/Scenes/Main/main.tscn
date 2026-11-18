@@ -52,9 +52,8 @@ boss_rooms = Array[PackedScene]([ExtResource("2_qw60k")])
 Rooms_Node = NodePath("../NavigationRegion3D/Rooms")
 shop = ExtResource("3_xlvfx")
 
-[node name="Player" parent="." unique_id=1231109248 node_paths=PackedStringArray("muzzle_flashes") instance=ExtResource("2_lixft")]
+[node name="Player" parent="." unique_id=1231109248 instance=ExtResource("2_lixft")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9594755, 0)
-muzzle_flashes = []
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1350186215]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 15, 0)

@@ -137,4 +137,10 @@ collision_mask = 11
 [node name="CollisionShape3D" type="CollisionShape3D" parent="hitBox" unique_id=675337005]
 shape = SubResource("CapsuleShape3D_yf5fn")
 
+[node name="invincibleTimer" type="Timer" parent="." unique_id=296847608]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
 [connection signal="body_entered" from="hitBox" to="." method="_on_hitbox_body_entered"]
+[connection signal="timeout" from="invincibleTimer" to="." method="_on_invincible_timer_timeout"]

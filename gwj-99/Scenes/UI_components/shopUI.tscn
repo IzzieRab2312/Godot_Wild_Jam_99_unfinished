@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dytgrbc23hla0"]
+
+[ext_resource type="Script" uid="uid://d4euj0xh3suop" path="res://Scenes/UI_components/shop_ui.gd" id="1_ujbco"]
+[ext_resource type="PackedScene" uid="uid://cu2yliqylncs" path="res://Scenes/UI_components/shop_item.tscn" id="2_rn08v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fyq7y"]
+font_size = 29
+
+[node name="ShopStuff" type="Control" unique_id=1074241182]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ujbco")
+list_of_item_names = Array[String](["Increase your max health!", "Increase your DMG "])
+list_of_items_disc = Array[String](["Increase your max health by 10", "Your DMG multiplier gets +1"])
+list_of_items_effecting = Array[int]([0, 1])
+items_effects = Array[int]([-10, 1])
+shop_item = ExtResource("2_rn08v")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=765656635]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -334.5
+offset_top = -306.75
+offset_right = 334.5
+offset_bottom = 306.75
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShopLayout" type="VBoxContainer" parent="PanelContainer" unique_id=1103075385]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/ShopLayout" unique_id=1073222361]
+layout_mode = 2
+text = "Shop"
+label_settings = SubResource("LabelSettings_fyq7y")
+horizontal_alignment = 1

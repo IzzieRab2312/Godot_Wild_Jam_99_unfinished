@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cu2yliqylncs"]
+
+[ext_resource type="Script" uid="uid://c7hwuo53bintj" path="res://Scenes/UI_components/shop_item.gd" id="1_nys5p"]
+
+[node name="ShopItem" type="Control" unique_id=1586910412]
+custom_minimum_size = Vector2(259.29, 42.71)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -893.0
+offset_bottom = -606.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nys5p")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1974568089]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+
+[node name="ItemName" type="Label" parent="HBoxContainer" unique_id=410087790]
+layout_mode = 2
+text = "Item Name"
+
+[node name="ItemDisc" type="Label" parent="HBoxContainer" unique_id=347801478]
+layout_mode = 2
+text = "Item Disc"
+
+[node name="BuyButton" type="Button" parent="HBoxContainer" unique_id=832389904]
+layout_mode = 2
+text = "Buy"
+
+[connection signal="pressed" from="HBoxContainer/BuyButton" to="." method="_on_buy_button_pressed"]

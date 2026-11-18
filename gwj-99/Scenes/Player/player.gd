@@ -17,15 +17,36 @@ var dir: Vector3
 var mouse_sensitivity: float = .005
 var current_muzzle_flash: int = 0
 var health:float = 100
+var max_health: float = 100
 var is_dead:bool = false
+var invincible : bool = true
+var has_gun: bool = true
+var gun_damage: int = 10
+var sword_damage: int = 20
+var DMG_multiplier: int = 1
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	await get_tree().create_timer(0.1).timeout
 	SignalHub.emit_player(self)
 	health_bar.init_health(health)
+	SignalHub.player_change_DMG.connect(new_DMG_multiplier)
+	SignalHub.player_change_health.connect(New_max_health)
+	#await get_tree().create_timer(0.09).timeout
+#	global_position = Vector3(0, 0.3, 0)
+
+func New_max_health(increase_Value: int) -> void:
+	max_health += increase_Value
+	health_bar.new_max_health(max_health)
+
+func new_DMG_multiplier(new_multiplier: int) -> void:
+	DMG_multiplier = new_multiplier + 1
 
 func _physics_process(delta: float) -> void:
+	if invincible:
+		global_position = Vector3(0, 0.3, 0)
+		
+	
 	dir.z = Input.get_axis("move_forward", "move_backward")
 	dir.x = Input.get_axis("move_left", "move_right")
 	dir = (transform.basis * Vector3(dir.x, 0, dir.z)).normalized()
@@ -35,16 +56,18 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y += jump_strength * 2
 	
-	#if Input.is_action_just_pressed("Shoot"):
-		#var n_bullet = bullet.instantiate()
-		#muzzle_flashes.get(current_muzzle_flash).emitting = true
-		#get_parent().add_child(n_bullet)
-		#n_bullet.global_position = shoot_point.global_position
-		#n_bullet.global_rotation = shoot_point.global_rotation
-		#n_bullet.direction = get_direction()
-		#current_muzzle_flash += 1
-		#if current_muzzle_flash >= muzzle_flashes.size():
-			#current_muzzle_flash = 0
+	if Input.is_action_just_pressed("Shoot") and has_gun:
+		var n_bullet = bullet.instantiate()
+		print(muzzle_flashes.get(current_muzzle_flash))
+		muzzle_flashes.get(current_muzzle_flash).emitting = true
+		get_parent().add_child(n_bullet)
+		n_bullet.global_position = shoot_point.global_position
+		n_bullet.global_rotation = shoot_point.global_rotation
+		n_bullet.damage = gun_damage * DMG_multiplier
+		n_bullet.direction = get_direction()
+		current_muzzle_flash += 1
+		if current_muzzle_flash >= muzzle_flashes.size():
+			current_muzzle_flash = 0
 	
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
@@ -82,10 +105,16 @@ func damage(value):
 	if health<=0:
 		is_dead=true
 		SignalHub.game_over.emit()
+	if health >= max_health:
+		health = max_health
 	health_bar.health = health
 
 func _on_hitbox_body_entered(body: Node3D) -> void:
-	if body.is_in_group("Enemy"):
+	if body.is_in_group("Enemy") and !invincible:
 		while is_instance_valid(body) and hitbox.overlaps_body(body) and not is_dead:
 			damage(10)
 			await get_tree().create_timer(0.5).timeout
+
+
+func _on_invincible_timer_timeout() -> void:
+	invincible = false

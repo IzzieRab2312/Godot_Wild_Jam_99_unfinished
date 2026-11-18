@@ -7,7 +7,7 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	await get_tree().create_timer(0.01).timeout
+	await get_tree().create_timer(0.15).timeout
 	navigation_region_3d.bake_navigation_mesh()
 	SignalHub.destroy_current_rooms_floor.connect(_on_room_destroy)
 	timer.start(randf_range(30, 60))
