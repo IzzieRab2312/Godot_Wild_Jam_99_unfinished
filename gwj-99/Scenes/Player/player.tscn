@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://it6k000xp0fu" path="res://Scenes/Player/player_ui.tscn" id="3_mtuoh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.6323242
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
 

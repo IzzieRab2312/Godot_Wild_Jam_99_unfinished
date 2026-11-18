@@ -15,7 +15,7 @@ func _ready() -> void:
 	main_menu_button.pressed.connect(_on_mainmenu_pressed)
 
 func _on_game_over():
-	stats_label.text = "You lasted until room %d" % GlobalVars.current_room
+	stats_label.text = "You lasted until room %d\n You killed %d enemies" % [GlobalVars.current_room, GlobalVars.enemies_killed]
 	game_over_screen.show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true

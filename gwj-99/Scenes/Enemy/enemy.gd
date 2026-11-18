@@ -2,9 +2,6 @@ extends CharacterBody3D
 
 # CONSTANTS
 @export var SPEED: float
-var dir: Vector3
-@onready var timer: Timer = $Timer
-
 # STATES
 enum State{IDLE, WAIT_MOVE,MOVING}
 var state : State = State.IDLE
@@ -12,51 +9,27 @@ var idle_wait_time : float = 1.5
 var idle_timer_count : float = 0
 var player:CharacterBody3D
 var health: int = 100
-var bullet_scene = preload("res://Scenes/Player/bullet.tscn")
+var bullet = preload("res://Scenes/Player/Bullet.tscn")
+var dir: Vector3
 
 # NODES
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
+@onready var timer: Timer = $Timer
+@onready var ray_cast_3d: RayCast3D = $RayCast3D
+@onready var marker_3d: Marker3D = $Marker3D
 
 func _ready():
 	SignalHub.player.connect(_on_player)
 	
-	
+
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():
 		SPEED = 30.0
 	else:
 		SPEED=5.0
-		
-	dir= to_local(navigation_agent_3d.get_next_path_position()).normalized()
+	dir = (navigation_agent_3d.get_next_path_position() - global_position).normalized()
 	velocity = dir*SPEED
-	#match state:
-		#State.IDLE:
-			#_on_idle()
-		#State.WAIT_MOVE:
-			#_on_wait_move(delta)
-		#State.MOVING:
-			#_on_move()
 	move_and_slide()
-
-#func _on_idle():
-	#velocity = Vector3.ZERO
-	#idle_timer_count = idle_wait_time
-	#state = State.WAIT_MOVE
-
-#func _on_wait_move(delta):
-	#idle_timer_count-= delta
-	#if idle_timer_count<=0.0:
-		#var target = get_new_target_location()
-		#navigation_agent_3d.target_position=target
-		#state = State.MOVING
-	
-
-#func _on_move():
-	#var current_position = global_transform.origin
-	#var next_position = navigation_agent_3d.get_next_path_position()
-	#var direction = (next_position-current_position).normalized()
-	#print("Moving")
-	#velocity = direction*SPEED
 
 func take_damage(damage_amount: int) -> void:
 	health -= damage_amount
@@ -64,6 +37,7 @@ func take_damage(damage_amount: int) -> void:
 		die()
 
 func die() -> void:
+	GlobalVars.enemies_killed+=1
 	queue_free()
 	SignalHub.emit_enemy_died()
 
@@ -81,3 +55,22 @@ func _on_timer_timeout() -> void:
 	if player != null:
 		var next_position = player.global_position
 		navigation_agent_3d.target_position = next_position
+
+func get_direction():
+	var target: Vector3
+	if ray_cast_3d.is_colliding():
+		target = ray_cast_3d.get_collision_point()
+	else:
+		target = ray_cast_3d.to_global(ray_cast_3d.target_position)
+	
+	return marker_3d.global_position.direction_to(target)
+
+func _on_shoot_timer_timeout() -> void:
+	look_at(Vector3(player.global_position.x, global_position.y, player.global_position.z))
+	ray_cast_3d.look_at(player.global_position)
+	var n_bullet = bullet.instantiate()
+	get_parent().add_child(n_bullet)
+	n_bullet.shooter = self
+	n_bullet.global_position = marker_3d.global_position
+	n_bullet.global_rotation = marker_3d.global_rotation
+	n_bullet.direction = get_direction()
