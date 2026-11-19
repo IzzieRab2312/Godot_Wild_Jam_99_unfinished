@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://blofa74hmxktg"]
+
+[ext_resource type="Script" uid="uid://cb8ibehy2d0p6" path="res://Scenes/Boss/boss_hand.gd" id="1_i8s7g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tayps"]
+size = Vector3(1.5087891, 0.08642578, 0.93078613)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8qmx4"]
+size = Vector3(1.210083, 0.032604493, 0.696167)
+
+[node name="BossHand" type="Area3D" unique_id=1669949989]
+script = ExtResource("1_i8s7g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=785151257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06927413, 0.019165307, 0.008879125)
+shape = SubResource("BoxShape3D_tayps")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1675102175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06033227, 0.015375208, 0.0024283528)
+mesh = SubResource("BoxMesh_8qmx4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bma1l8frfnwy7"]
+
+[ext_resource type="Texture2D" uid="uid://giqddwcskk5g" path="res://assets/prticles/dot_small.png" id="2_abdy6"]
+
+[sub_resource type="GDScript" id="GDScript_q5so2"]
+script/source = "extends Area3D
+
+@export var speed: float = 20.0
+@export var damage: float = 10.0
+@export var from_enemy: bool = true
+var direction: Vector3 = Vector3.FORWARD
+
+
+func _ready() -> void:
+	get_tree().create_timer(5.0).timeout.connect(queue_free)
+
+func _physics_process(delta: float) -> void:
+	global_position += direction * speed * delta
+
+func _on_body_entered(body: Node3D) -> void:
+	if body.has_method(\"damage\"):
+			body.damage(damage) 
+	queue_free()
+"
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_anrh6"]
+radius = 0.04
+height = 0.16
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5pv0u"]
+radius = 0.04
+height = 0.16
+
+[sub_resource type="Curve" id="Curve_nm8j8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7432433, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_psouy"]
+curve = SubResource("Curve_nm8j8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1xeay"]
+lifetime_randomness = 0.28
+direction = Vector3(0, 2, 0)
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+scale_min = 0.01
+scale_max = 0.049999997
+scale_curve = SubResource("CurveTexture_psouy")
+color = Color(0.72105503, 0.72105455, 0.7210542, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_04efs"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_abdy6")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_ml1d8"]
+material = SubResource("StandardMaterial3D_04efs")
+
+[node name="EnemyBullet" type="Area3D" unique_id=550717656]
+script = SubResource("GDScript_q5so2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=92016676]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_anrh6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1447772262]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_5pv0u")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1945484261]
+visible = false
+amount = 51
+lifetime = 0.2
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_1xeay")
+draw_pass_1 = SubResource("QuadMesh_ml1d8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
