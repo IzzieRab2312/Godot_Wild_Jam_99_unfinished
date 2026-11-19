@@ -62,8 +62,9 @@ func take_damage(damage_amount: int) -> void:
 		die()
 
 func die() -> void:
-	queue_free()
+	GlobalVars.scraps += 10
 	SignalHub.emit_enemy_died()
+	queue_free()
 
 func _on_player(player_node):
 	player = player_node

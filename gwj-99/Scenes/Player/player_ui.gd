@@ -4,6 +4,7 @@ extends Control
 @onready var boss_name_Label: Label = $BossBar/BossName
 @onready var timer: Timer = $BossBar/Timer
 @onready var boss_damage_bar: ProgressBar = $BossBar/bossDamageBar
+@onready var scaps_label: Label = $ScapsLabel
 
 var health
 
@@ -11,6 +12,9 @@ func _ready() -> void:
 	SignalHub.Boss_takes_damage.connect(update_boss_bar)
 	SignalHub.boss_fight_started.connect(set_boss_statistics)
 	SignalHub.boss_defeate.connect(on_boss_defeated)
+
+func _process(delta: float) -> void:
+	scaps_label.text = str("Scraps:: ", GlobalVars.scraps)
 
 func on_boss_defeated() -> void:
 	boss_bar.hide()
@@ -30,7 +34,7 @@ func update_boss_bar(new_value) -> void:
 	boss_bar.value=health
 	
 	if health<=0:
-		queue_free()
+		boss_bar.hide()
 	
 	if health < prev_health:
 		timer.start()

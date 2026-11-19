@@ -9,6 +9,7 @@ extends Node3D
 @export var shop: PackedScene
 
 var spawn_shop_room: bool = false
+var start_enemy_spawning: bool = false
 var items: Array[Node3D]
 var current_room: float = 0
 

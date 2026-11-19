@@ -24,6 +24,7 @@ var has_gun: bool = true
 var gun_damage: int = 10
 var sword_damage: int = 20
 var DMG_multiplier: int = 1
+var can_turn: bool = true
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -32,15 +33,20 @@ func _ready():
 	health_bar.init_health(health)
 	SignalHub.player_change_DMG.connect(new_DMG_multiplier)
 	SignalHub.player_change_health.connect(New_max_health)
+	SignalHub.change_player_health.connect(damage)
+	SignalHub.stop_player_turning.connect(player_turning)
 	#await get_tree().create_timer(0.09).timeout
 #	global_position = Vector3(0, 0.3, 0)
+
+func player_turning(turning: bool) -> void:
+	can_turn = turning
 
 func New_max_health(increase_Value: int) -> void:
 	max_health += increase_Value
 	health_bar.new_max_health(max_health)
 
 func new_DMG_multiplier(new_multiplier: int) -> void:
-	DMG_multiplier = new_multiplier + 1
+	DMG_multiplier += new_multiplier
 
 func _physics_process(delta: float) -> void:
 	if invincible:
@@ -56,7 +62,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y += jump_strength * 2
 	
-	if Input.is_action_just_pressed("Shoot") and has_gun:
+	if Input.is_action_just_pressed("Shoot") and has_gun and can_turn:
 		var n_bullet = bullet.instantiate()
 		print(muzzle_flashes.get(current_muzzle_flash))
 		muzzle_flashes.get(current_muzzle_flash).emitting = true
@@ -88,7 +94,8 @@ func get_direction() -> Vector3:
 
 func _input(event) -> void:
 	if event is InputEventMouseMotion:
-		look_around(event.relative)
+		if can_turn:
+			look_around(event.relative)
 
 func look_around(relative:Vector2) -> void:
 	rotate_y(-relative.x * mouse_sensitivity)

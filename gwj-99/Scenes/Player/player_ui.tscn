@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://css5ie62lduog" path="res://Scenes/Player/player_ui.gd" id="1_s36ss"]
 
+[sub_resource type="FontVariation" id="FontVariation_yf5fn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4v7s"]
+font = SubResource("FontVariation_yf5fn")
+font_size = 24
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0.2, 0, 0, 0)
 
@@ -21,6 +29,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_s36ss")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1910257860]
@@ -36,6 +45,15 @@ offset_right = 2.5
 offset_bottom = 2.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ScapsLabel" type="Label" parent="." unique_id=613061057]
+layout_mode = 1
+offset_left = 17.0
+offset_top = 13.0
+offset_right = 120.0
+offset_bottom = 47.0
+text = "Scraps: 0"
+label_settings = SubResource("LabelSettings_g4v7s")
 
 [node name="BossBar" type="ProgressBar" parent="." unique_id=1824550376]
 visible = false

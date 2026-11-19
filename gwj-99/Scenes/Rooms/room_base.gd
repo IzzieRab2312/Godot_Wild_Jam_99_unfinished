@@ -25,6 +25,9 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		SignalHub.emit_make_room()
 		has_made_room = true
 		SignalHub.emits_enemies_spawn_points(spawn_points, is_boss_room)
+		if !is_boss_room:
+			SignalHub.emit_check_enemies_alive()
+			SignalHub.emit_check_timer()
 		if is_boss_room:
 			var n_sweeper = the_sweeper.instantiate()
 			add_child(n_sweeper)

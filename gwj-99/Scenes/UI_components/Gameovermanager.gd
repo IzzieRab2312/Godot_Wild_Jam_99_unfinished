@@ -22,6 +22,7 @@ func _on_game_over():
 
 func _on_restart_pressed():
 	GlobalVars.current_room = 1
+	GlobalVars.scraps = 0
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
@@ -29,5 +30,7 @@ func _on_quit_pressed():
 	get_tree().quit()
 
 func _on_mainmenu_pressed():
+	GlobalVars.current_room = 1
+	GlobalVars.scraps = 0
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://Scenes/mainmenu/main_menu.tscn")

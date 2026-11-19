@@ -6,6 +6,10 @@ extends Control
 
 var effecting: int
 var value: int
+var cost: int
 
 func _on_buy_button_pressed() -> void:
-	SignalHub.emit_shop_buy_button_pressed(effecting, value)
+	print("button pressed!")
+	if GlobalVars.scraps >= cost:
+		SignalHub.emit_shop_buy_button_pressed(effecting, value)
+		GlobalVars.scraps -= cost

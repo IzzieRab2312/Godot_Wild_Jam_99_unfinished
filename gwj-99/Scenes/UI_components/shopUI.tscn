@@ -14,10 +14,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ujbco")
-list_of_item_names = Array[String](["Increase your max health!", "Increase your DMG "])
-list_of_items_disc = Array[String](["Increase your max health by 10", "Your DMG multiplier gets +1"])
-list_of_items_effecting = Array[int]([0, 1])
-items_effects = Array[int]([-10, 1])
+list_of_item_names = Array[String](["Increase your max health!", "Increase your DMG ", "Heal"])
+list_of_items_disc = Array[String](["Increase your max health by 10", "Your DMG multiplier gets +1", "Heal for 10 HP"])
+list_of_items_effecting = Array[int]([0, 1, 2])
+Items_change_value = Array[int]([10, 1, -10])
+item_cost = Array[int]([100, 50, 10])
 shop_item = ExtResource("2_rn08v")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=765656635]

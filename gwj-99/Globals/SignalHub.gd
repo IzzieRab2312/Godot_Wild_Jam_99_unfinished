@@ -12,6 +12,22 @@ signal game_over
 signal shop_buy_button_pressed(String, int)
 signal player_change_health(int)
 signal player_change_DMG(int)
+signal change_player_health(int)
+signal check_enemies_alive
+signal check_timer
+signal stop_player_turning(bool)
+
+func emit_stop_player_turning(turning: bool) -> void:
+	stop_player_turning.emit(turning)
+
+func emit_check_timer() -> void:
+	check_timer.emit()
+
+func emit_check_enemies_alive() -> void:
+	check_enemies_alive.emit()
+
+func emit_change_player_health(value: int) -> void:
+	change_player_health.emit(value)
 
 func emit_player_change_DMG(new_multiplier: int) -> void:
 	player_change_DMG.emit(new_multiplier)

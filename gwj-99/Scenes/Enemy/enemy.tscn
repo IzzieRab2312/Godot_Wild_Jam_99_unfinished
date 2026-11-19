@@ -23,6 +23,7 @@ mesh = SubResource("CapsuleMesh_yf5fn")
 surface_material_override/0 = SubResource("StandardMaterial3D_mtopm")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1916077874]
+target_desired_distance = 9.9
 avoidance_enabled = true
 debug_enabled = true
 
