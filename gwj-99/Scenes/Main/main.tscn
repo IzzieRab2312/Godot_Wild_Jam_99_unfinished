@@ -10,8 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://ck7i4um4qnpv5" path="res://Scenes/Enemy/enemy.tscn" id="6_xlvfx"]
 [ext_resource type="PackedScene" uid="uid://cql4na0tgj2m0" path="res://Scenes/Boss/boss.tscn" id="8_y3v7k"]
 [ext_resource type="PackedScene" uid="uid://dfggnk5b33d0l" path="res://Scenes/UI_components/health_bar.tscn" id="9_hryqi"]
-[ext_resource type="PackedScene" uid="uid://cyyhvo1hyk8ky" path="res://Scenes/UI_components/game_over_screen.tscn" id="10_hfg1r"]
-[ext_resource type="Script" uid="uid://bowsoigppgwo4" path="res://Scenes/UI_components/Gameovermanager.gd" id="11_4e4y2"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qw60k"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -97,7 +95,7 @@ shop = ExtResource("3_xlvfx")
 
 [node name="Player" parent="." unique_id=1231109248 node_paths=PackedStringArray("muzzle_flashes") instance=ExtResource("2_lixft")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.9594755, 0)
-muzzle_flashes = [NodePath("MuzzleFlash"), NodePath("MuzzleFlash2"), NodePath("MuzzleFlash3")]
+muzzle_flashes = []
 
 [node name="MuzzleFlash" type="GPUParticles3D" parent="Player" unique_id=1804840355]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3935441, -0.16520631, -0.74753964)
@@ -177,13 +175,3 @@ offset_top = -63.0
 offset_right = 266.0
 offset_bottom = -36.0
 grow_vertical = 0
-
-[node name="GameOverScreen" parent="CanvasLayer" unique_id=1095431765 instance=ExtResource("10_hfg1r")]
-visible = false
-
-[node name="GameOverManager" type="Node3D" parent="." unique_id=678913079]
-script = ExtResource("11_4e4y2")
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-
-[editable path="CanvasLayer/GameOverScreen"]
