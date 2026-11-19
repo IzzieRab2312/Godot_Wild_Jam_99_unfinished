@@ -40,6 +40,9 @@ func spawn_wave(enemies_to_spawn: int, enemies_Array: Array) -> void:
 			print(spawn_points.size())
 			spawn_points.shuffle()
 			var n_enemy = enemies.get(randi_range(0, enemies.size() - 1)).instantiate()
+			var random = randf()
+			if random<0.5:
+				n_enemy.can_shoot = true
 			enemies_parent.add_child(n_enemy)
 			n_enemy.global_position = enemies_Array.get(0).global_position
 			n_enemy.player = player

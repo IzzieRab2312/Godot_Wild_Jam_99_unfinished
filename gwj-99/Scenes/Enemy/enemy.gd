@@ -11,16 +11,19 @@ var player:CharacterBody3D
 var health: int = 100
 var bullet = preload("res://Scenes/Player/Bullet.tscn")
 var dir: Vector3
+var can_shoot = false
 
 # NODES
 @onready var navigation_agent_3d: NavigationAgent3D = $NavigationAgent3D
 @onready var timer: Timer = $Timer
 @onready var ray_cast_3d: RayCast3D = $RayCast3D
 @onready var marker_3d: Marker3D = $Marker3D
+@onready var shoot_timer: Timer = $ShootTimer
 
 func _ready():
 	SignalHub.player.connect(_on_player)
-	
+	if can_shoot:
+		shoot_timer.start()
 
 func _physics_process(delta: float) -> void:
 	if !is_on_floor():

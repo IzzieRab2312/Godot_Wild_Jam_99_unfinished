@@ -14,12 +14,13 @@ func _process(delta: float) -> void:
 	global_position += direction * speed * delta
 
 func _on_body_entered(body: Node3D) -> void:
-	if shooter.is_in_group("Enemy"):
-		if body.has_method("damage"):
-			body.damage(damage)
-	elif shooter.is_in_group("Player"):
-		if body.has_method("take_damage"):
-			body.take_damage(damage)
+	if shooter!=null:
+		if shooter.is_in_group("Enemy"):
+			if body.has_method("damage"):
+				body.damage(damage)
+		elif shooter.is_in_group("Player"):
+			if body.has_method("take_damage"):
+				body.take_damage(damage)
 	mesh_instance_3d.visible = false
 	collision_shape_3d.disabled = true
 	gpu_particles_3d.emitting = true

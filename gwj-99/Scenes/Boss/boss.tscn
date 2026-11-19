@@ -9,6 +9,9 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mtopm"]
 albedo_color = Color(1, 0.34509805, 0.19215687, 1)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_8qmx4"]
+radius = 1.8599572
+
 [node name="Boss" type="CharacterBody3D" unique_id=1231109248 groups=["Enemy"]]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 collision_layer = 160
@@ -31,4 +34,10 @@ debug_enabled = true
 wait_time = 0.05
 autostart = true
 
+[node name="Area3D" type="Area3D" parent="." unique_id=1424175014]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1760255119]
+shape = SubResource("SphereShape3D_8qmx4")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

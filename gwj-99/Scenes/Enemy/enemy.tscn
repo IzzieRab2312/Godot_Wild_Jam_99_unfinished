@@ -39,7 +39,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14280513, 0.5873164, -0.61
 
 [node name="ShootTimer" type="Timer" parent="." unique_id=869836270]
 wait_time = 2.5
-autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
